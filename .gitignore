@@ -2,9 +2,10 @@
 __pycache__/
 *.py[cod]
 
-# Virtual environment
+# Virtual environments
 .venv/
 venv/
+env/
 
 # Jupyter
 .ipynb_checkpoints/
@@ -13,15 +14,22 @@ venv/
 dataset/
 PlantVillage/
 
-# Trained models
-models/
-*.pkl
-*.joblib
-*.h5
-*.keras
+# Model files
+models/*
+!models/agriscan_svm_rbf_c10.joblib
+
+# SQLite database
+*.db
+*.sqlite
+*.sqlite3
 
 # Environment variables
 .env
+.env.*
 
 # IDE
 .vscode/
+
+# OS files
+.DS_Store
+Thumbs.db
