@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+
+# Virtual environment
+.venv/
+venv/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Dataset
+dataset/
+PlantVillage/
+
+# Trained models
+models/
+*.pkl
+*.joblib
+*.h5
+*.keras
+
+# Environment variables
+.env
+
+# IDE
+.vscode/
