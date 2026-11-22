@@ -1,77 +1,23 @@
+﻿import streamlit as st
+from app.components import apply_theme
+from app.views import overview,detection,history,model_insights,about
 
-import streamlit as st
+st.set_page_config(page_title="AgriScan | Apple Leaf Intelligence",page_icon="🌿",layout="wide",initial_sidebar_state="expanded")
+apply_theme()
 
-from app.components import apply_custom_css, render_brand
+pages={"Overview":("⌂",overview.show),"Disease Diagnosis":("◎",detection.show),"Scan History":("▤",history.show),"Model Insights":("◫",model_insights.show),"About AgriScan":("ⓘ",about.show)}
 
-from app.views.overview import show_overview
-from app.views.detection import show_detection
-from app.views.history import show_history
-from app.views.model_insights import show_model_insights
-from app.views.about import show_about
+if "agriscan_page" not in st.session_state:
+    st.session_state.agriscan_page="Overview"
 
-from src.database import initialize_database
+with st.sidebar:
+    st.markdown("<h2 style='color:#7FE0B0'>✿ AgriScan</h2><small>APPLE LEAF INTELLIGENCE</small>",unsafe_allow_html=True)
+    st.divider()
+    for name,(icon,_) in pages.items():
+        if st.button(f"{icon}  {name}",key=f"nav_{name}",use_container_width=True,type="primary" if st.session_state.agriscan_page==name else "secondary"):
+            st.session_state.agriscan_page=name
+            st.rerun()
+    st.divider()
+    st.markdown("<div class='ag-card'><b style='color:#7FE0B0'>MODEL STATUS</b><p>SVM · RBF kernel</p><small>2 classes · 16 features</small></div>",unsafe_allow_html=True)
 
-
-# --------------------------------------------------
-# PAGE CONFIGURATION
-# --------------------------------------------------
-
-st.set_page_config(
-    page_title="AgriScan | Apple Leaf Disease Detection",
-    page_icon="🌿",
-    layout="wide",
-    initial_sidebar_state="expanded"
-)
-
-
-# --------------------------------------------------
-# INITIALIZATION
-# --------------------------------------------------
-
-apply_custom_css()
-initialize_database()
-
-
-# --------------------------------------------------
-# SIDEBAR NAVIGATION
-# --------------------------------------------------
-
-render_brand()
-
-st.sidebar.divider()
-
-st.sidebar.markdown("### Navigation")
-
-pages = {
-    "Overview": show_overview,
-    "Disease Detection": show_detection,
-    "Prediction History": show_history,
-    "Model Insights": show_model_insights,
-    "About AgriScan": show_about
-}
-
-selected_page = st.sidebar.radio(
-    "Select a page",
-    list(pages.keys()),
-    label_visibility="collapsed"
-)
-
-st.sidebar.divider()
-
-st.sidebar.markdown(
-    """
-    **AgriScan**
-
-    Machine Learning-Based Apple Leaf Disease Detection
-
-    <small style="color:#718477;">Academic Project | 2026</small>
-    """,
-    unsafe_allow_html=True
-)
-
-
-# --------------------------------------------------
-# PAGE ROUTING
-# --------------------------------------------------
-
-pages[selected_page]()
+pages[st.session_state.agriscan_page][1]()

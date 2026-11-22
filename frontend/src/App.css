@@ -1,0 +1,639 @@
+﻿@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+:root{font-family:'DM Sans',sans-serif;color:#eaf5f0;background:#071211;font-synthesis:none;text-rendering:optimizeLegibility}*{box-sizing:border-box}body{margin:0;min-width:320px;min-height:100vh;background:radial-gradient(ellipse at 80% 0%,#12382e 0%,transparent 36%),radial-gradient(ellipse at 5% 90%,#102a28 0%,transparent 35%),#071211}button,input,select{font:inherit}button{cursor:pointer}.app-shell{min-height:100vh;display:flex}.sidebar{width:254px;flex-shrink:0;min-height:100vh;padding:27px 18px 18px;background:rgba(9,25,23,.9);border-right:1px solid #97ddc31f;backdrop-filter:blur(24px);display:flex;flex-direction:column;position:sticky;top:0;height:100vh;z-index:5}.brand{display:flex;align-items:center;gap:11px;padding:0 8px 30px;border-bottom:1px solid #a6dcc21f}.brand-icon{width:39px;height:39px;border-radius:13px;background:linear-gradient(145deg,#5ce2a0,#168b63);display:grid;place-items:center;color:#06251a;box-shadow:0 5px 22px #34c98c30}.brand strong{display:block;font:800 21px Manrope}.brand span{display:block;color:#78958a;font-size:9px;letter-spacing:1.6px;margin-top:3px}.workspace-label,.eyebrow{font-size:9px;letter-spacing:1.7px;font-weight:700;color:#72cba2}.workspace-label{margin:28px 10px 12px}.sidebar nav{display:grid;gap:5px}.nav-link{border:1px solid transparent;color:#91aaa0;background:transparent;border-radius:11px;padding:12px 11px;display:flex;align-items:center;gap:12px;text-align:left;font-size:12px;transition:.2s}.nav-link:hover{background:#ffffff0a;color:#eafff3}.nav-link.active{background:linear-gradient(100deg,#174b3a99,#1d755044);border-color:#55c89438;color:#9bf0c2;box-shadow:inset 3px 0 #62e3a3}.nav-link span:nth-child(2){flex:1}.nav-dot{width:6px;height:6px;border-radius:50%;background:#6ce6a8;box-shadow:0 0 10px #6ce6a8}.sidebar-bottom{margin-top:auto}.model-card{padding:15px;border:1px solid #80c8a51e;background:linear-gradient(145deg,#15332c99,#10211f99);border-radius:14px}.model-heading{font-size:9px;letter-spacing:1.3px;color:#79dbaa;font-weight:700;margin-bottom:11px}.pulse{display:inline-block;width:7px;height:7px;border-radius:50%;background:#64e4a3;margin-right:7px;box-shadow:0 0 10px #64e4a3}.pulse.offline{background:#f18d9a;box-shadow:0 0 10px #f18d9a}.model-card>strong{font-size:12px}.model-meta{display:flex;justify-content:space-between;color:#7d9a8e;font-size:10px;margin-top:13px}.model-bar{height:4px;border-radius:9px;background:#ffffff12;margin-top:12px;overflow:hidden}.model-bar i{display:block;width:94%;height:100%;background:linear-gradient(90deg,#36bd82,#91efbd);border-radius:9px}.profile{display:flex;align-items:center;gap:10px;padding:19px 3px 0}.avatar{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#9ceac3,#347d62);color:#09251b;font-weight:800}.profile div:nth-child(2){flex:1}.profile strong,.profile span{display:block;font-size:10px}.profile span{color:#78958a;margin-top:3px}.profile>svg{color:#78958a}.main-area{flex:1;min-width:0}.topbar{height:76px;padding:0 38px;border-bottom:1px solid #b8f0d00e;display:flex;align-items:center;justify-content:space-between;background:#081512d9;backdrop-filter:blur(18px);position:sticky;top:0;z-index:4}.breadcrumb{display:flex;align-items:center;gap:11px;font-size:12px}.breadcrumb span{color:#78958a}.breadcrumb b{color:#45645a}.breadcrumb strong{color:#e4f4eb;font-weight:600}.top-actions{display:flex;align-items:center;gap:18px}.search-box,.history-search{height:37px;border:1px solid #b2e6ce20;border-radius:10px;background:#ffffff07;display:flex;align-items:center;gap:9px;padding:0 10px;color:#78958a}.search-box{width:220px}.search-box input,.history-search input{width:100%;border:0;outline:0;background:transparent;color:#eaf5f0;font-size:11px}.icon-button,.dots-button{position:relative;border:1px solid #b2e6ce20;background:#ffffff07;color:#9ab5a8;width:36px;height:36px;border-radius:10px;display:grid;place-items:center}.user-chip{display:flex;align-items:center;gap:9px;font-size:11px;color:#d8e9df}.user-chip .avatar{width:30px;height:30px}.mobile-menu,.mobile-close{display:none}.content{max-width:1550px;margin:0 auto;padding:35px 40px 24px}.welcome-row{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:27px}.eyebrow{display:flex;align-items:center;gap:8px}.eyebrow-line{width:19px;height:2px;background:#68dfa5;border-radius:3px}.welcome-row h1,.section-hero h1{font:800 clamp(25px,2.5vw,34px) Manrope;letter-spacing:-1.2px;margin:12px 0 6px}.wave{color:#75e6b0}.welcome-row p,.section-hero p{color:#8ba59a;font-size:12px;margin:0}.primary-button{border:1px solid #78e5ae55;background:linear-gradient(115deg,#1c9a69,#176c51);color:#effff5;border-radius:10px;padding:11px 16px;display:inline-flex;align-items:center;justify-content:center;gap:9px;font-size:11px;font-weight:700;box-shadow:0 8px 24px #16885a24;transition:.2s}.primary-button:hover{transform:translateY(-2px);box-shadow:0 10px 28px #16885a50}.primary-button:disabled{opacity:.45;cursor:not-allowed;transform:none}.glass-panel{background:linear-gradient(145deg,rgba(25,48,43,.78),rgba(13,29,27,.77));border:1px solid rgba(157,224,193,.14);border-radius:16px;box-shadow:0 12px 38px #00000018,inset 0 1px #ffffff08;backdrop-filter:blur(18px)}.metric-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:17px}.metric-card{padding:18px 19px;position:relative;overflow:hidden;min-height:132px}.metric-icon{width:35px;height:35px;border-radius:11px;display:grid;place-items:center;margin-bottom:12px}.metric-icon.mint,.metric-icon.green{color:#83ebba;background:#62dca51b}.metric-icon.rose{color:#f39aa5;background:#ed82951b}.metric-icon.violet{color:#c1a9ff;background:#a18bff1b}.metric-label{font-size:10px;color:#91a99e}.metric-value{font:800 25px Manrope;letter-spacing:-.7px;margin:3px 0 8px}.metric-change small{color:#718a7f;font-size:9px}.metric-glow{position:absolute;width:100px;height:100px;border-radius:50%;filter:blur(42px);opacity:.12;right:-30px;bottom:-48px}.metric-glow.mint,.metric-glow.green{background:#5ce5a4}.metric-glow.rose{background:#f18d9a}.metric-glow.violet{background:#b49bff}.dashboard-grid,.bottom-grid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(290px,1fr);gap:16px;margin-bottom:16px}.trend-panel,.distribution-panel,.recent-panel,.quick-panel{padding:21px}.panel-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}.panel-heading h2,.upload-panel h2,.guidance-panel h2{font:700 16px Manrope;margin:7px 0 4px}.panel-heading p{color:#819b90;font-size:10px;margin:0}.select-chip,.secondary-button{border:1px solid #a4d9bd20;background:#ffffff07;color:#a7bcb1;border-radius:8px;padding:9px 11px;font-size:10px;display:inline-flex;align-items:center;gap:8px}.chart-wrap{height:220px;margin-top:20px}.chart-footer{border-top:1px solid #ffffff10;padding-top:14px;display:flex;justify-content:space-between;align-items:center;font-size:10px;color:#91a99e}.chart-footer>span{display:flex;align-items:center;gap:7px}.chart-footer strong{font:700 13px Manrope;color:#e7f6ed}.chart-footer small{font:400 9px 'DM Sans';color:#78958a;margin-left:4px}.legend-dot{display:inline-block;width:8px;height:8px;border-radius:50%}.mint-dot{background:#72e6b0}.rose-dot{background:#f18d9a}.donut-wrap{height:190px;position:relative;margin:8px 0}.donut-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none}.donut-center strong{font:800 25px Manrope}.donut-center span{font-size:9px;color:#80998e;margin-top:2px}.distribution-legend{border-top:1px solid #ffffff10;padding-top:14px;display:grid;gap:11px}.distribution-legend div{display:flex;align-items:center;gap:8px;font-size:10px;color:#9cb2a7}.distribution-legend strong{margin-left:auto;color:#e3f3e9}.text-button{border:0;background:transparent;color:#79dfac;display:flex;align-items:center;gap:5px;font-size:10px;padding:5px}.table-wrap{overflow-x:auto;margin-top:20px}table{width:100%;border-collapse:collapse;white-space:nowrap}th{text-align:left;color:#6f8c80;font-size:8px;letter-spacing:1px;font-weight:700;padding:0 10px 12px;border-bottom:1px solid #ffffff12}td{padding:12px 10px;border-bottom:1px solid #ffffff0b;font-size:10px}tbody tr:last-child td{border:0}.specimen{display:flex;align-items:center;gap:9px}.specimen-icon{width:29px;height:29px;display:grid;place-items:center;border-radius:9px;background:#62dca51b;color:#80e7b4}.specimen strong{font-weight:600;color:#d9eae0}.status-pill{font-size:9px;padding:5px 8px;border-radius:6px;font-weight:700;white-space:nowrap}.status-pill.healthy{background:#62dca51b;color:#7be7b1}.status-pill.scab{background:#ed82951b;color:#f39aa5}.confidence{font-weight:700;color:#d7e9df}.muted-cell{color:#80998e}.quick-panel{display:flex;flex-direction:column}.quick-action{width:100%;border:0;border-bottom:1px solid #ffffff0c;background:transparent;padding:13px 0;display:flex;align-items:center;gap:11px;text-align:left;color:#78958a}.quick-action>div:nth-child(2){flex:1}.quick-action:hover strong{color:#8be9b9}.quick-action strong,.quick-action span{display:block}.quick-action strong{font-size:11px;color:#e0f0e6}.quick-action span{font-size:9px;color:#7d968b;margin-top:4px}.quick-icon{width:34px;height:34px;border-radius:10px;display:grid;place-items:center}.quick-icon svg{width:17px}.mint-bg{color:#79e6b0;background:#62dca51b}.insight-note{margin-top:auto;padding:11px;border:1px solid #6ed9a52a;background:#62dca50c;border-radius:9px;display:flex;gap:8px;align-items:flex-start;color:#72dca9;font-size:9px;line-height:1.6}.insight-note span{color:#8ca69a}.insight-note strong{color:#8ae9b7}.footer{display:flex;justify-content:space-between;gap:15px;color:#617b70;font-size:9px;padding-top:21px}.footer b{color:#5bd89b;margin:0 5px}.section-content{min-height:calc(100vh - 76px);display:flex;flex-direction:column}.section-hero{padding:25px 0 26px}.section-hero h1{margin-top:13px}.diagnosis-layout{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(270px,1fr);gap:17px}.upload-panel,.guidance-panel{padding:22px}.dropzone{margin-top:20px;min-height:280px;border:1px dashed #71d9a35c;border-radius:14px;background:#61dba509;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:#cce5d7;cursor:pointer;overflow:hidden}.dropzone input{display:none}.dropzone>img{width:100%;height:280px;object-fit:contain;background:#071211}.dropzone strong{font-size:13px}.dropzone span{font-size:10px;color:#819b90}.upload-icon{width:55px;height:55px;border-radius:17px;background:#62dca51b;color:#7de8b3;display:grid;place-items:center}.file-row{display:flex;align-items:center;gap:9px;color:#a7c7b5;font-size:10px;margin:13px 0}.file-row span{flex:1}.file-row svg{color:#72e6b0}.clear-file{background:transparent;border:0;color:#a7c7b5}.full-button{width:100%;margin-top:12px}.fine-print{color:#718b80;font-size:9px;line-height:1.7;margin-top:12px}.guidance-panel h2{font:700 18px Manrope;margin:12px 0 22px}.guide-item{display:flex;align-items:center;gap:10px;padding:13px 0;border-bottom:1px solid #ffffff0d;color:#b6cfc1;font-size:11px}.guide-item svg{color:#75e3ac;width:17px}.notice{display:flex;gap:10px;padding:13px;margin-top:18px;background:#62dca510;border:1px solid #62dca526;border-radius:10px;color:#8db5a0;font-size:10px;line-height:1.7}.notice svg{flex-shrink:0;color:#79e6b0}.report-panel{margin-top:18px;padding:22px}.report-heading{display:flex;justify-content:space-between;align-items:center}.report-heading h2{font:700 20px Manrope;margin:8px 0 4px}.report-heading p{font-size:10px;color:#8ba59a}.report-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:20px}.report-image img{width:100%;max-height:420px;object-fit:contain;border-radius:13px;background:#071211}.verdict{padding:17px;border-radius:13px;margin-bottom:18px;border:1px solid #ffffff12}.verdict span,.verdict small{display:block;font-size:9px;color:#91a99e}.verdict strong{display:block;font:700 20px Manrope;margin:9px 0}.verdict b{font:800 34px Manrope}.verdict-healthy{background:#62dca510;border-color:#72e6b044}.verdict-healthy strong{color:#72e6b0}.verdict-scab{background:#ed829510;border-color:#f18d9a44}.verdict-scab strong{color:#f18d9a}.probability-row{margin:15px 0}.probability-row>div:first-child{display:flex;justify-content:space-between;font-size:11px;color:#b8cec2;margin-bottom:8px}.prob-track,.progress-track,.eval-track{height:8px;border-radius:10px;background:#ffffff12;overflow:hidden}.prob-track i,.progress-track i,.eval-track i{display:block;height:100%;border-radius:10px}.feature-details{margin-top:20px;color:#8ce0b3;font-size:11px}.feature-details pre{white-space:pre-wrap;overflow-wrap:anywhere;color:#b9d0c3;background:#071211;padding:14px;border-radius:10px}.api-warning{margin:12px 38px 0;padding:10px 13px;border:1px solid #f0b66a44;border-radius:9px;background:#f0b66a0c;color:#f0c68d;font-size:11px;display:flex;gap:9px;align-items:center}.batch-panel{padding:22px}.batch-drop{margin-top:0;min-height:210px}.button-row{display:flex;gap:10px;align-items:center;margin-top:15px;flex-wrap:wrap}.progress-track{margin-top:18px;height:9px}.progress-track i{background:linear-gradient(90deg,#269b6b,#8be9b9);transition:width .2s}.history-controls{padding:13px;display:flex;align-items:center;gap:10px;margin-bottom:17px;flex-wrap:wrap}.history-search{flex:1;min-width:180px}.history-controls select{background:#10221e;color:#cce5d7;border:1px solid #a4d9bd20;border-radius:8px;padding:10px;font-size:10px}.compact-metrics .metric-card{min-height:112px}.empty-state{min-height:125px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:12px;color:#769489;font-size:11px;text-align:center;padding:20px}.evaluation-list{display:grid;gap:17px;margin-top:25px}.evaluation-row{display:grid;grid-template-columns:85px 55px 1fr;gap:10px;align-items:center;font-size:10px;color:#a8c0b2}.evaluation-row strong{color:#e6f5ec}.eval-track{height:7px}.eval-track i{background:linear-gradient(90deg,#299c70,#81e7b4)}.feature-groups{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:22px}.feature-groups div{padding:17px;border:1px solid #ffffff12;border-radius:12px;background:#ffffff05}.feature-groups strong{display:block;font:800 25px Manrope;color:#82e8b5}.feature-groups span{display:block;color:#92aa9e;font-size:10px;margin-top:5px}.treatment-grid,.about-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:15px;margin-bottom:17px}.info-card{padding:20px}.info-card h3{font:700 14px Manrope;margin:8px 0}.info-card p{font-size:11px;line-height:1.8;color:#91a99e;margin:0}.checklist{display:grid;gap:13px;margin-top:20px}.checklist label{display:flex;align-items:center;gap:10px;color:#b9d0c3;font-size:11px}.checklist input{accent-color:#5bd89b;width:16px;height:16px}.checklist small{color:#72dca9;font-size:10px;margin-top:4px}.about-hero{padding:25px;display:flex;gap:22px;align-items:center;margin-bottom:17px}.about-mark{width:85px;height:85px;border-radius:24px;display:grid;place-items:center;flex-shrink:0;color:#8ce0b3;background:linear-gradient(145deg,#174b3a,#102a25);border:1px solid #72e6b044}.about-hero h2{font:700 21px Manrope;margin:9px 0}.about-hero p{font-size:11px;line-height:1.8;color:#91a99e;max-width:700px}.scope-list{display:grid;gap:12px;margin-top:18px}.scope-list p{display:flex;align-items:center;gap:10px;font-size:11px;color:#b8cec2}.scope-list svg{width:17px;color:#72e6b0}.scope-list p:has(svg:nth-child(1)){margin:0}.spin{animation:spin 1s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}.mobile-close{background:transparent;border:0;color:#9bb5a8;margin-left:auto}
+@media(max-width:1050px){.sidebar{width:220px}.content{padding:28px 25px}.topbar{padding:0 25px}.metric-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:760px){.sidebar{position:fixed;left:-270px;top:0;width:254px;transition:left .25s}.sidebar.sidebar-open{left:0;box-shadow:20px 0 60px #0009}.mobile-menu,.mobile-close{display:grid;place-items:center;background:transparent;border:0;color:#b9d3c5}.topbar{height:62px;padding:0 15px}.breadcrumb{margin-right:auto;margin-left:12px}.top-actions{gap:8px}.search-box{width:36px;padding:0 9px}.search-box input,.user-chip span,.user-chip>svg{display:none}.user-chip .avatar{width:29px;height:29px}.content{padding:25px 15px}.welcome-row{align-items:flex-start;gap:15px;flex-direction:column}.welcome-row h1{font-size:25px}.metric-grid{gap:9px}.metric-card{padding:14px;min-height:120px}.metric-value{font-size:22px}.dashboard-grid,.bottom-grid,.diagnosis-layout,.report-grid,.treatment-grid,.about-grid{grid-template-columns:1fr}.trend-panel,.distribution-panel,.recent-panel,.quick-panel{padding:16px}.chart-wrap{height:190px}.footer{flex-direction:column}.dropzone,.dropzone>img{min-height:230px;height:230px}.about-hero{align-items:flex-start;flex-direction:column}.api-warning{margin:10px 15px}.history-controls{align-items:stretch}.history-search{flex-basis:100%}.feature-groups{gap:7px}.feature-groups div{padding:11px}}
+
+/* BOTANICAL ATMOSPHERE — shared by all seven sections */
+.content {
+  position: relative;
+  isolation: isolate;
+}
+.content::before,
+.content::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  z-index: 0;
+  background-image: url("/leaf-bg.svg");
+  background-repeat: no-repeat;
+  background-size: contain;
+  opacity: .17;
+  filter: drop-shadow(0 0 24px #39bd8050);
+}
+.content::before {
+  width: min(48vw, 570px);
+  height: 650px;
+  top: 0;
+  right: -95px;
+}
+.content::after {
+  width: min(35vw, 410px);
+  height: 480px;
+  left: -125px;
+  bottom: 0;
+  transform: rotate(180deg);
+  opacity: .105;
+}
+.content > * {
+  position: relative;
+  z-index: 1;
+}
+@media(max-width:760px) {
+  .content::before {
+    width: 330px;
+    height: 420px;
+    right: -95px;
+    opacity: .12;
+  }
+  .content::after {
+    width: 260px;
+    height: 330px;
+    left: -100px;
+    opacity: .08;
+  }
+}
+
+/* =========================================
+   AGRISCAN — DESIGN 1: PROFESSIONAL DARK
+   ========================================= */
+
+:root {
+  color-scheme: dark;
+}
+
+body {
+  background: #050b08 !important;
+  color: #e7f2e9 !important;
+}
+
+/* Main application canvas */
+.app-shell {
+  background:
+    radial-gradient(ellipse at 85% 25%, #10271a 0%, transparent 42%),
+    #050b08 !important;
+}
+
+/* Sidebar and navigation */
+.sidebar {
+  background: #07110c !important;
+  border-right: 1px solid #24412e !important;
+}
+
+.nav-link {
+  color: #a1b6a5 !important;
+}
+
+.nav-link.active {
+  background: #10291a !important;
+  border-color: #39754b !important;
+  color: #9be5a8 !important;
+  box-shadow: inset 3px 0 #63c879 !important;
+}
+
+/* Header */
+.topbar {
+  background: #080f0b !important;
+  border-bottom-color: #1c3323 !important;
+}
+
+/* Deep forest-green panels */
+.glass-panel,
+.model-card {
+  background: linear-gradient(145deg, #101e15, #09130d) !important;
+  border: 1px solid #294332 !important;
+  box-shadow: 0 12px 35px #0008, inset 0 1px #ffffff08 !important;
+  backdrop-filter: blur(15px);
+}
+
+/* Remove the previous bright green atmosphere */
+body {
+  background-image: none !important;
+}
+
+.app-shell {
+  background: #050b08 !important;
+}
+
+.main-area {
+  background:
+    radial-gradient(ellipse at 80% 15%, #10251a 0%, transparent 48%),
+    #050b08 !important;
+}
+
+/* Visible botanical leaves across every section */
+.content::before {
+  width: min(58vw, 690px) !important;
+  height: 760px !important;
+  top: 10px !important;
+  right: -75px !important;
+  opacity: .31 !important;
+  background-image: url("/leaf-bg.svg") !important;
+  background-size: contain !important;
+  filter: drop-shadow(0 0 32px #398b5040) !important;
+}
+
+.content::after {
+  width: min(42vw, 490px) !important;
+  height: 590px !important;
+  left: -145px !important;
+  bottom: 0 !important;
+  opacity: .21 !important;
+  background-image: url("/leaf-bg.svg") !important;
+  background-size: contain !important;
+  filter: drop-shadow(0 0 25px #398b5035) !important;
+}
+
+/* Emerald buttons and interactive elements */
+.primary-button {
+  background: linear-gradient(120deg, #236b39, #164a2b) !important;
+  border-color: #4b985c !important;
+  box-shadow: 0 5px 20px #174c2830 !important;
+}
+
+.primary-button:hover {
+  background: linear-gradient(120deg, #2c8245, #1b5c35) !important;
+}
+
+.metric-icon.mint,
+.metric-icon.green {
+  background: #173923 !important;
+  color: #8de29a !important;
+}
+
+.metric-icon.rose {
+  background: #3b2023 !important;
+}
+
+.metric-icon.violet {
+  background: #28213c !important;
+}
+
+/* Tables and controls */
+th {
+  color: #83a18a !important;
+}
+
+td {
+  border-bottom-color: #23382a !important;
+}
+
+.search-box,
+.history-search,
+.select-chip,
+.secondary-button,
+.icon-button,
+.history-controls select {
+  background: #0a160e !important;
+  border-color: #294332 !important;
+  color: #c5d8c8 !important;
+}
+
+input,
+select {
+  color: #e7f2e9 !important;
+}
+
+.dropzone {
+  background: #0b1b11 !important;
+  border-color: #4c8957 !important;
+}
+
+/* Text hierarchy */
+.eyebrow {
+  color: #8bd69a !important;
+}
+
+.metric-value,
+.panel-heading h2,
+.welcome-row h1,
+.section-hero h1 {
+  color: #edf7ee !important;
+}
+
+.metric-label,
+.panel-heading p,
+.section-hero p {
+  color: #9ab09e !important;
+}
+
+.footer {
+  color: #718a76 !important;
+}
+
+/* Responsive botanical artwork */
+@media(max-width:760px) {
+  .content::before {
+    width: 350px !important;
+    height: 440px !important;
+    right: -110px !important;
+    opacity: .23 !important;
+  }
+
+  .content::after {
+    width: 270px !important;
+    height: 340px !important;
+    left: -100px !important;
+    opacity: .16 !important;
+  }
+}
+
+/* Scan-history specimen thumbnails */
+.specimen-thumb {
+  display: block;
+  width: 29px;
+  height: 29px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+.specimen-icon:has(.specimen-thumb) {
+  overflow: hidden;
+  background: #10291a;
+}
+
+
+/* AgriScan final interaction polish */
+.top-export-button {
+  height: 37px;
+  padding: 0 13px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-radius: 10px;
+  border: 1px solid rgba(69,219,139,.48);
+  color: #e4fff0;
+  background: rgba(0,25,13,.82);
+  font-size: 10px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.top-export-button:hover {
+  background: rgba(0,95,47,.72);
+  border-color: #38ed96;
+}
+.specimen-photo { overflow: hidden; background: #0a2917; }
+.specimen-thumb {
+  display: block;
+  width: 29px;
+  height: 29px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+@media(max-width:760px) {
+  .top-export-button { width: 36px; padding: 0; }
+  .top-export-button span { display: none; }
+}
+/* AGRISCAN SECTION DESIGN THEMES */
+
+.app-shell {
+  min-height: 100vh;
+  transition: background .25s ease;
+}
+
+/* 1. Dashboard — Premium Dark Green */
+.app-shell[data-page="dashboard"] {
+  background:
+    linear-gradient(90deg, rgba(4,20,13,.94), rgba(5,26,16,.76)),
+    url("/apple-orchard-hero.png") center / cover fixed,
+    #071b13;
+}
+.app-shell[data-page="dashboard"] .panel,
+.app-shell[data-page="dashboard"] .card,
+.app-shell[data-page="dashboard"] .stat-card {
+  background: rgba(12,39,27,.88);
+  border: 1px solid rgba(143,207,151,.2);
+  border-radius: 18px;
+  backdrop-filter: blur(14px);
+}
+
+/* 2. AI Diagnosis — Professional Research */
+.app-shell[data-page="ai-diagnosis"] {
+  background: #101c27;
+}
+.app-shell[data-page="ai-diagnosis"] .panel,
+.app-shell[data-page="ai-diagnosis"] .card {
+  background: #172633;
+  border: 1px solid #344957;
+  border-radius: 12px;
+}
+
+/* 3. Batch Diagnosis — Modern Gradient */
+.app-shell[data-page="batch-diagnosis"] {
+  background:
+    radial-gradient(ellipse at 85% 10%, rgba(111,83,210,.22), transparent 42%),
+    radial-gradient(ellipse at 10% 90%, rgba(44,139,172,.16), transparent 40%),
+    #11132a;
+}
+.app-shell[data-page="batch-diagnosis"] .panel,
+.app-shell[data-page="batch-diagnosis"] .card {
+  background: rgba(30,32,66,.88);
+  border: 1px solid rgba(153,143,255,.25);
+  border-radius: 18px;
+  backdrop-filter: blur(12px);
+}
+
+/* 4. Scan History — Professional Research */
+.app-shell[data-page="scan-history"] {
+  background: #111d28;
+}
+.app-shell[data-page="scan-history"] .panel,
+.app-shell[data-page="scan-history"] .card {
+  background: #192a37;
+  border: 1px solid #344b5b;
+  border-radius: 12px;
+}
+
+/* 5. Model Analytics — Modern Gradient */
+.app-shell[data-page="model-analytics"] {
+  background:
+    radial-gradient(ellipse at 80% 0%, rgba(112,75,190,.22), transparent 42%),
+    linear-gradient(145deg, #17142c, #17253b);
+}
+.app-shell[data-page="model-analytics"] .panel,
+.app-shell[data-page="model-analytics"] .card {
+  background: rgba(37,32,67,.9);
+  border: 1px solid rgba(170,151,255,.22);
+  border-radius: 17px;
+  backdrop-filter: blur(10px);
+}
+
+/* 6. Treatment & Monitoring — Nature Immersive */
+.app-shell[data-page="treatment-monitoring"] {
+  background:
+    linear-gradient(rgba(7,30,17,.88), rgba(7,30,17,.94)),
+    url("/apple-orchard-hero.png") center / cover fixed,
+    #10271b;
+}
+.app-shell[data-page="treatment-monitoring"] .panel,
+.app-shell[data-page="treatment-monitoring"] .card {
+  background: rgba(18,49,32,.9);
+  border: 1px solid rgba(159,207,147,.2);
+  border-radius: 18px;
+  backdrop-filter: blur(12px);
+}
+
+/* 7. About AgriScan — Glassmorphism */
+.app-shell[data-page="about-agriscan"] {
+  background:
+    radial-gradient(ellipse at 15% 15%, rgba(95,184,154,.2), transparent 42%),
+    radial-gradient(ellipse at 85% 80%, rgba(86,143,173,.2), transparent 42%),
+    #142b2b;
+}
+.app-shell[data-page="about-agriscan"] .panel,
+.app-shell[data-page="about-agriscan"] .card {
+  background: rgba(220,244,236,.075);
+  border: 1px solid rgba(210,246,230,.2);
+  border-radius: 20px;
+  backdrop-filter: blur(18px);
+}
+
+/* AGRISCAN VISUAL CORRECTION */
+.app-shell[data-page] .content::before,
+.app-shell[data-page] .content::after {
+  display: none !important;
+}
+
+.app-shell[data-page="dashboard"] {
+  background:
+    linear-gradient(90deg, rgba(4,20,13,.84), rgba(5,26,16,.48)),
+    url("/apple-orchard-hero.png") center center / cover fixed !important;
+}
+
+.app-shell[data-page="dashboard"] .content {
+  max-width: 1700px;
+  width: 100%;
+}
+
+.app-shell[data-page="treatment-monitoring"] {
+  background:
+    linear-gradient(rgba(7,30,17,.72), rgba(7,30,17,.86)),
+    url("/apple-orchard-hero.png") center center / cover fixed !important;
+}
+
+@media(max-width:760px) {
+  .app-shell[data-page="dashboard"],
+  .app-shell[data-page="treatment-monitoring"] {
+    background-attachment: scroll !important;
+  }
+}
+
+/* DASHBOARD — REAL ORCHARD PHOTOGRAPH LAYER */
+.app-shell[data-page="dashboard"] .main-area {
+  position: relative;
+  isolation: isolate;
+}
+
+.app-shell[data-page="dashboard"] .main-area::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(4, 18, 12, .72),
+      rgba(4, 18, 12, .48)
+    ),
+    url("/apple-orchard-hero.png") center center / cover no-repeat;
+  opacity: .85;
+}
+
+.app-shell[data-page="dashboard"] .topbar {
+  position: sticky;
+  z-index: 4;
+}
+
+.app-shell[data-page="dashboard"] .content,
+.app-shell[data-page="dashboard"] .api-warning {
+  position: relative;
+  z-index: 1;
+}
+
+.app-shell[data-page="dashboard"] .glass-panel,
+.app-shell[data-page="dashboard"] .metric-card {
+  background: rgba(8, 29, 19, .82);
+  backdrop-filter: blur(16px);
+}
+
+
+/* AI DIAGNOSIS — CORRECT COMPONENT TARGETS */
+.app-shell[data-page="ai-diagnosis"] .main-area {
+  background:
+    radial-gradient(ellipse at 85% 10%, rgba(70,145,175,.19), transparent 45%),
+    #101c27 !important;
+}
+
+.app-shell[data-page="ai-diagnosis"] .topbar {
+  background: rgba(14,27,39,.97) !important;
+  border-color: #344957 !important;
+}
+
+.app-shell[data-page="ai-diagnosis"] .section-hero .eyebrow {
+  color: #8fc8d8 !important;
+}
+
+.app-shell[data-page="ai-diagnosis"] .glass-panel {
+  background: linear-gradient(145deg,#1b3040,#172633) !important;
+  border: 1px solid #456071 !important;
+  border-radius: 13px !important;
+  box-shadow: 0 12px 30px rgba(0,0,0,.2) !important;
+}
+
+.app-shell[data-page="ai-diagnosis"] .dropzone {
+  background: rgba(105,175,196,.07) !important;
+  border: 1px dashed rgba(133,196,213,.6) !important;
+}
+
+.app-shell[data-page="ai-diagnosis"] .primary-button {
+  background: linear-gradient(110deg,#277d91,#24617c) !important;
+  border-color: #75b8c9 !important;
+}
+
+
+/* =====================================================
+   AGRISCAN — CORRECTED PAGE THEMES
+   Selectors verified against actual App.jsx
+   ===================================================== */
+
+/* 1. DASHBOARD — PREMIUM DARK GREEN */
+.app-shell[data-page="dashboard"] .main-area {
+  background:
+    linear-gradient(110deg,rgba(4,20,13,.90),rgba(4,20,13,.48)),
+    url("/apple-orchard-hero.png") center/cover fixed,
+    #071b13;
+}
+.app-shell[data-page="dashboard"] .glass-panel,
+.app-shell[data-page="dashboard"] .metric-card {
+  background:rgba(7,27,17,.86);
+  border-color:rgba(119,211,151,.25);
+  backdrop-filter:blur(16px);
+}
+
+/* 2. AI DIAGNOSIS — PROFESSIONAL RESEARCH */
+.app-shell[data-page="ai-diagnosis"] .main-area {
+  background:
+    radial-gradient(ellipse at 85% 10%,rgba(70,145,175,.19),transparent 45%),
+    #101c27;
+}
+.app-shell[data-page="ai-diagnosis"] .glass-panel {
+  background:linear-gradient(145deg,#1b3040,#172633);
+  border:1px solid #456071;
+  border-radius:13px;
+  box-shadow:0 12px 30px rgba(0,0,0,.2);
+}
+.app-shell[data-page="ai-diagnosis"] .dropzone {
+  background:rgba(105,175,196,.07);
+  border:1px dashed rgba(133,196,213,.6);
+}
+.app-shell[data-page="ai-diagnosis"] .guidance-panel {
+  background:linear-gradient(150deg,#20394a,#172633);
+}
+
+/* 3. BATCH DIAGNOSIS — MODERN GRADIENT */
+.app-shell[data-page="batch-diagnosis"] .main-area {
+  background:
+    radial-gradient(ellipse at 85% 5%,rgba(115,84,216,.30),transparent 42%),
+    radial-gradient(ellipse at 10% 90%,rgba(46,142,174,.20),transparent 42%),
+    #11132a;
+}
+.app-shell[data-page="batch-diagnosis"] .batch-panel,
+.app-shell[data-page="batch-diagnosis"] .recent-panel {
+  background:linear-gradient(140deg,rgba(44,40,88,.94),rgba(24,39,70,.94));
+  border:1px solid rgba(166,151,255,.34);
+  border-radius:20px;
+  box-shadow:0 18px 48px rgba(0,0,0,.23);
+}
+.app-shell[data-page="batch-diagnosis"] .batch-drop {
+  background:rgba(150,130,255,.08);
+  border:1px dashed rgba(178,159,255,.6);
+}
+.app-shell[data-page="batch-diagnosis"] .primary-button {
+  background:linear-gradient(110deg,#7657d8,#347eae);
+}
+
+/* 4. SCAN HISTORY — PROFESSIONAL RESEARCH */
+.app-shell[data-page="scan-history"] .main-area {
+  background:
+    radial-gradient(ellipse at 90% 0%,rgba(62,119,145,.17),transparent 40%),
+    #111d28;
+}
+.app-shell[data-page="scan-history"] .history-controls,
+.app-shell[data-page="scan-history"] .recent-panel,
+.app-shell[data-page="scan-history"] .metric-card {
+  background:#192a37;
+  border:1px solid #3b5668;
+  border-radius:13px;
+}
+.app-shell[data-page="scan-history"] table th {
+  color:#8fc8d8;
+}
+.app-shell[data-page="scan-history"] table td {
+  border-color:rgba(159,192,207,.15);
+}
+
+/* 5. MODEL ANALYTICS — MODERN GRADIENT */
+.app-shell[data-page="model-analytics"] .main-area {
+  background:
+    radial-gradient(ellipse at 80% 0%,rgba(119,81,200,.27),transparent 42%),
+    radial-gradient(ellipse at 5% 90%,rgba(47,116,166,.18),transparent 40%),
+    #17142c;
+}
+.app-shell[data-page="model-analytics"] .metric-card,
+.app-shell[data-page="model-analytics"] .glass-panel {
+  background:linear-gradient(145deg,rgba(49,40,84,.95),rgba(27,39,67,.95));
+  border:1px solid rgba(174,154,255,.29);
+  border-radius:17px;
+  box-shadow:0 15px 38px rgba(0,0,0,.2);
+}
+.app-shell[data-page="model-analytics"] .eval-track i {
+  background:linear-gradient(90deg,#8064e7,#66c5d5);
+}
+
+/* 6. TREATMENT & MONITORING — NATURE IMMERSIVE */
+/* The ampersand is retained by the actual JSX page identifier. */
+.app-shell[data-page="treatment-&-monitoring"] .main-area {
+  background:
+    linear-gradient(rgba(8,31,19,.76),rgba(8,31,19,.88)),
+    url("/apple-orchard-hero.png") center/cover fixed,
+    #10271b;
+}
+.app-shell[data-page="treatment-&-monitoring"] .info-card,
+.app-shell[data-page="treatment-&-monitoring"] .recent-panel {
+  background:rgba(17,54,32,.86);
+  border:1px solid rgba(169,218,145,.28);
+  border-radius:18px;
+  backdrop-filter:blur(16px);
+}
+.app-shell[data-page="treatment-&-monitoring"] .checklist label {
+  padding:13px 10px;
+  border-bottom:1px solid rgba(190,225,174,.13);
+}
+
+/* 7. ABOUT AGRISCAN — GLASSMORPHISM */
+.app-shell[data-page="about-agriscan"] .main-area {
+  background:
+    radial-gradient(ellipse at 12% 12%,rgba(90,191,155,.25),transparent 42%),
+    radial-gradient(ellipse at 88% 85%,rgba(89,145,184,.25),transparent 42%),
+    linear-gradient(135deg,#142e2d,#172c3a);
+}
+.app-shell[data-page="about-agriscan"] .about-hero,
+.app-shell[data-page="about-agriscan"] .about-grid .info-card,
+.app-shell[data-page="about-agriscan"] .recent-panel {
+  background:rgba(220,244,236,.09);
+  border:1px solid rgba(210,246,230,.25);
+  border-radius:20px;
+  backdrop-filter:blur(22px);
+  box-shadow:0 18px 45px rgba(0,0,0,.16),inset 0 1px rgba(255,255,255,.06);
+}
+.app-shell[data-page="about-agriscan"] .about-mark {
+  background:rgba(130,215,185,.17);
+  border-color:rgba(180,240,215,.4);
+}
+
+/* Shared responsive behaviour */
+@media(max-width:760px) {
+  .app-shell[data-page] .main-area {
+    background-attachment:scroll;
+  }
+}

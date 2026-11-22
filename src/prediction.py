@@ -2,60 +2,79 @@
 from pathlib import Path
 
 import joblib
+import numpy as np
+from PIL import Image
 
 from src.feature_extraction import extract_features
 
 
-ROOT_DIR = Path(__file__).resolve().parents[1]
+ROOT_DIR = Path(__file__).resolve().parent.parent
 MODEL_PATH = ROOT_DIR / "models" / "agriscan_svm_rbf_c10.joblib"
 
-CLASS_NAMES = {
+CLASS_MAPPING = {
     0: "Healthy",
-    1: "Apple Scab"
+    1: "Apple Scab",
 }
+
+ALLOWED_FORMATS = {"JPEG", "PNG", "WEBP"}
+
+
+def validate_image(image_input):
+    if not isinstance(image_input, Image.Image):
+        raise TypeError("Please upload a valid image.")
+
+    if image_input.format and image_input.format.upper() not in ALLOWED_FORMATS:
+        raise ValueError("Upload a JPG, JPEG, PNG or WEBP image.")
+
+    if image_input.width < 32 or image_input.height < 32:
+        raise ValueError("Image dimensions are too small.")
+
+    if image_input.width > 6000 or image_input.height > 6000:
+        raise ValueError("Image dimensions are too large.")
+
+    return image_input.convert("RGB")
 
 
 def load_model():
     if not MODEL_PATH.exists():
-        raise FileNotFoundError(
-            "AgriScan model not found. Run this command from the project root:\n"
-            "python src/train_final_model.py"
-        )
+        raise FileNotFoundError(f"Model not found: {MODEL_PATH}")
 
-    model = joblib.load(MODEL_PATH)
-
-    if not hasattr(model, "predict_proba"):
-        raise RuntimeError(
-            "The saved model does not support predict_proba. "
-            "Retrain it using src/train_final_model.py."
-        )
-
-    return model
+    return joblib.load(MODEL_PATH)
 
 
-def predict_image(image_input, model):
-    features = extract_features(image_input)
+def predict_image(image_input, model=None):
+    image = validate_image(image_input)
 
-    predicted_label = int(model.predict(features)[0])
+    if model is None:
+        model = load_model()
+
+    features = extract_features(image)
+
+    if features.shape != (1, 16):
+        raise ValueError("Expected exactly 16 extracted features.")
+
+    predicted_class = int(model.predict(features)[0])
+
+    if predicted_class not in CLASS_MAPPING:
+        raise ValueError(f"Unknown model class: {predicted_class}")
+
     probabilities = model.predict_proba(features)[0]
 
-    # SVC classes_ gives the actual order of probability columns.
-    probability_by_class = {
-        int(class_label): float(probability)
-        for class_label, probability in zip(
-            model.named_steps["classifier"].classes_,
-            probabilities
-        )
-    }
+    healthy_probability = 0.0
+    scab_probability = 0.0
 
-    healthy_probability = probability_by_class.get(0, 0.0)
-    scab_probability = probability_by_class.get(1, 0.0)
+    for label, probability in zip(model.classes_, probabilities):
+        label = int(label)
+
+        if label == 0:
+            healthy_probability = float(probability) * 100
+        elif label == 1:
+            scab_probability = float(probability) * 100
 
     return {
-        "prediction": CLASS_NAMES[predicted_label],
-        "predicted_label": predicted_label,
+        "prediction": CLASS_MAPPING[predicted_class],
+        "predicted_label": CLASS_MAPPING[predicted_class],
         "healthy_probability": healthy_probability,
         "scab_probability": scab_probability,
-        "features": features
+        "features": features,
     }
-

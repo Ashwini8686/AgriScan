@@ -1,211 +1,47 @@
+﻿import streamlit as st
 
-import streamlit as st
+def apply_theme():
+    st.markdown("""
+    <style>
+    @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap');
+    html,body,[class*="css"]{font-family:'DM Sans',sans-serif}
+    .stApp{background:#0B1217;color:#EAF1F3}
+    [data-testid="stSidebar"]{background:#111B21;border-right:1px solid #2A3A40}
+    [data-testid="stSidebar"] *{color:#DCE8E9}
+    [data-testid="stMetric"]{background:#151F25;border:1px solid #2A3A40;padding:16px;border-radius:15px}
+    [data-testid="stMetricValue"]{color:#7FE0B0;font-weight:800}
+    [data-testid="stMetricLabel"]{color:#AABBC0}
+    .ag-hero{background:linear-gradient(120deg,#152B29,#17232C);border:1px solid #34534A;border-radius:20px;padding:25px;margin:5px 0 20px}
+    .ag-kicker{color:#7FE0B0;font-size:11px;letter-spacing:2px;font-weight:800}
+    .ag-title{font-size:30px;font-weight:800;color:#F2F7F7;margin:6px 0}
+    .ag-sub{color:#AFC0C4;font-size:14px}
+    .ag-card{background:#151F25;border:1px solid #2A3A40;border-radius:16px;padding:20px;margin:8px 0}
+    div.stButton>button,div.stDownloadButton>button{border-radius:10px;background:#1D513D;color:white;border:1px solid #3D765D;font-weight:700}
+    div.stButton>button:hover{background:#28694D;color:white;border-color:#7FE0B0}
+    [data-testid="stFileUploader"]{background:#151F25;border:1px dashed #56716C;border-radius:15px;padding:12px}
+    [data-testid="stTabs"] button[aria-selected="true"]{color:#7FE0B0;border-bottom-color:#7FE0B0}
+    hr{border-color:#2A3A40}
+    </style>
+    """,unsafe_allow_html=True)
 
+def header(kicker,title,subtitle):
+    st.markdown(f'<div class="ag-hero"><div class="ag-kicker">{kicker}</div><div class="ag-title">{title}</div><div class="ag-sub">{subtitle}</div></div>',unsafe_allow_html=True)
 
-def apply_custom_css():
+def card(title,body):
+    st.markdown(f'<div class="ag-card"><b>{title}</b><p class="ag-sub">{body}</p></div>',unsafe_allow_html=True)
 
-    st.markdown(
-        """
-        <style>
+def probability(label,value):
+    st.write(f"**{label} — {value:.1f}%**")
+    st.progress(max(0,min(1,float(value)/100)))
 
-        /* ===== MAIN BACKGROUND ===== */
-
-        .stApp,
-        [data-testid="stAppViewContainer"],
-        [data-testid="stMain"] {
-            background-color: #E8F5FC;
-            color: #294A3A;
-        }
-
-        [data-testid="stHeader"] {
-            background-color: #E8F5FC;
-        }
-
-        /* ===== MAIN TEXT ===== */
-
-        [data-testid="stMain"] p,
-        [data-testid="stMain"] li,
-        [data-testid="stMain"] label {
-            color: #294A3A;
-        }
-
-        h1, h2, h3, h4 {
-            color: #285C45 !important;
-        }
-
-        /* ===== SIDEBAR ===== */
-
-        [data-testid="stSidebar"] {
-            background-color: #DCEDE2;
-            border-right: 1px solid #BBD8C5;
-        }
-
-        [data-testid="stSidebar"] * {
-            color: #285C45;
-        }
-
-        [data-testid="stSidebar"] [role="radiogroup"] label {
-            color: #285C45 !important;
-            font-weight: 600;
-        }
-
-        [data-testid="stSidebar"] [role="radiogroup"] label p {
-            color: #285C45 !important;
-        }
-
-        /* ===== BRAND ===== */
-
-        .agri-brand {
-            font-size: 29px;
-            font-weight: 800;
-            color: #285C45;
-            margin-bottom: 3px;
-        }
-
-        .agri-subtitle {
-            color: #557967;
-            font-size: 10px;
-            letter-spacing: 1.3px;
-        }
-
-        /* ===== METRIC CARDS ===== */
-
-        .agri-card {
-            background: #D8ECF5;
-            border: 1px solid #BDDCEB;
-            border-radius: 15px;
-            padding: 20px;
-            min-height: 115px;
-        }
-
-        .agri-card-label {
-            color: #456A7B;
-            font-size: 13px;
-            margin-bottom: 8px;
-        }
-
-        .agri-card-value {
-            color: #285C45;
-            font-size: 28px;
-            font-weight: 750;
-        }
-
-        .agri-card-note {
-            color: #456A7B;
-            font-size: 12px;
-            margin-top: 5px;
-        }
-
-        /* ===== SECTION TITLES ===== */
-
-        .agri-section-title {
-            color: #285C45;
-            font-size: 22px;
-            font-weight: 750;
-            margin-top: 22px;
-            margin-bottom: 14px;
-        }
-
-        /* ===== RESULT CARD ===== */
-
-        .agri-result {
-            background: #DCEDE2;
-            border: 1px solid #BBD8C5;
-            border-radius: 15px;
-            padding: 20px;
-        }
-
-        /* ===== BUTTONS ===== */
-
-        div.stButton > button[kind="primary"] {
-            background: #285C45;
-            border: 1px solid #285C45;
-            color: #FFFFFF !important;
-            border-radius: 10px;
-            font-weight: 650;
-        }
-
-        div.stButton > button[kind="primary"]:hover {
-            background: #397454;
-            border-color: #397454;
-            color: #FFFFFF !important;
-        }
-
-        /* ===== FILE UPLOADER ===== */
-
-        [data-testid="stFileUploader"] {
-            background: #D8ECF5;
-            border: 1px solid #BDDCEB;
-            border-radius: 12px;
-            padding: 10px;
-        }
-
-        /* ===== INFO AND WARNING BOXES ===== */
-
-        [data-testid="stAlert"] {
-            border-radius: 12px;
-        }
-
-        /* ===== DATAFRAMES ===== */
-
-        [data-testid="stDataFrame"] {
-            border: 1px solid #BDDCEB;
-            border-radius: 10px;
-        }
-
-        /* ===== DIVIDERS ===== */
-
-        hr {
-            border-color: #BDD8C8;
-        }
-
-        </style>
-        """,
-        unsafe_allow_html=True
-    )
-
-
-def render_brand():
-
-    st.sidebar.markdown(
-        """
-        <div class="agri-brand">AgriScan</div>
-        <div class="agri-subtitle">
-            APPLE LEAF DISEASE DETECTION
-        </div>
-        """,
-        unsafe_allow_html=True
-    )
-
-
-def render_page_header(title, subtitle):
-
-    st.markdown(f"# {title}")
-
-    st.markdown(
-        f"<p style='color:#456A7B; margin-top:-10px'>"
-        f"{subtitle}</p>",
-        unsafe_allow_html=True
-    )
-
-
-def metric_card(label, value, note=""):
-
-    st.markdown(
-        f"""
-        <div class="agri-card">
-            <div class="agri-card-label">{label}</div>
-            <div class="agri-card-value">{value}</div>
-            <div class="agri-card-note">{note}</div>
-        </div>
-        """,
-        unsafe_allow_html=True
-    )
-
-
-def section_title(title):
-
-    st.markdown(
-        f"<div class='agri-section-title'>{title}</div>",
-        unsafe_allow_html=True
-    )
+def verdict(result,threshold):
+    label=result["prediction"]
+    score=float(result["healthy_probability"] if label=="Healthy" else result["scab_probability"])
+    if score<threshold:
+        title,color="UNCERTAIN — RETAKE RECOMMENDED","#F4B886"
+    elif label=="Apple Scab":
+        title,color="LIKELY APPLE SCAB","#F29CA3"
+    else:
+        title,color="LIKELY HEALTHY","#7FE0B0"
+    st.markdown(f'<div class="ag-card" style="border-left:5px solid {color}"><h2 style="color:{color}">{title}</h2><h1>{score:.1f}%</h1><p class="ag-sub">SVM model probability estimate</p></div>',unsafe_allow_html=True)
+    return score

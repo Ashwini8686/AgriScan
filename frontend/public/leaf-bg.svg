@@ -1,0 +1,43 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" width="700" height="800" viewBox="0 0 700 800" fill="none">
+  <defs>
+    <linearGradient id="leaf" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#83F0B6"/>
+      <stop offset="0.5" stop-color="#31A978"/>
+      <stop offset="1" stop-color="#14583F"/>
+    </linearGradient>
+    <linearGradient id="vein" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#B6FFD4" stop-opacity=".65"/>
+      <stop offset="1" stop-color="#5CD49A" stop-opacity=".08"/>
+    </linearGradient>
+  </defs>
+  <g opacity=".72" stroke="#58C995" stroke-width="3" stroke-linecap="round">
+    <path d="M80 760 C210 610 260 460 350 300 C430 155 520 90 640 25"/>
+    <path d="M220 570 C160 475 100 440 35 430"/>
+    <path d="M300 420 C220 325 170 285 95 270"/>
+    <path d="M380 280 C325 185 300 125 295 55"/>
+    <path d="M470 160 C480 95 485 60 470 20"/>
+    <path d="M255 510 C350 490 420 450 490 390"/>
+    <path d="M345 345 C450 335 520 295 590 230"/>
+    <path d="M425 215 C520 215 580 180 655 125"/>
+  </g>
+  <g fill="url(#leaf)" stroke="#8EF0BA" stroke-opacity=".42" stroke-width="2">
+    <path d="M36 430 C-2 350 35 285 115 275 C132 348 100 410 36 430Z"/>
+    <path d="M96 270 C42 190 75 125 155 125 C174 205 150 255 96 270Z"/>
+    <path d="M295 55 C230 0 250 -45 330 -50 C355 20 340 48 295 55Z"/>
+    <path d="M470 20 C415 -50 450 -105 520 -100 C540 -30 520 0 470 20Z"/>
+    <path d="M490 390 C490 300 550 255 625 285 C620 365 560 400 490 390Z"/>
+    <path d="M590 230 C575 145 625 95 695 115 C700 195 655 230 590 230Z"/>
+    <path d="M220 570 C125 560 90 620 125 690 C205 680 235 625 220 570Z"/>
+    <path d="M350 490 C300 410 330 350 410 340 C440 420 410 475 350 490Z"/>
+    <path d="M380 280 C325 205 350 145 425 135 C450 205 430 260 380 280Z"/>
+    <path d="M425 215 C405 130 450 75 520 90 C525 165 480 210 425 215Z"/>
+  </g>
+  <g stroke="url(#vein)" stroke-width="2" stroke-linecap="round">
+    <path d="M36 430 Q65 350 115 275 M36 430 L15 360 M36 430 L90 360"/>
+    <path d="M96 270 Q120 190 155 125 M96 270 L75 190 M96 270 L140 200"/>
+    <path d="M490 390 Q550 335 625 285 M490 390 L565 340 M490 390 L535 300"/>
+    <path d="M220 570 Q170 620 125 690 M220 570 L150 625 M220 570 L185 670"/>
+    <path d="M350 490 Q380 410 410 340 M350 490 L330 410 M350 490 L395 420"/>
+    <path d="M380 280 Q400 205 425 135 M380 280 L360 205 M380 280 L415 195"/>
+  </g>
+</svg>
