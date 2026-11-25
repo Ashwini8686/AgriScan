@@ -1,4 +1,5 @@
-﻿import { useEffect, useMemo, useState } from "react";
+import DiagnosisAnalysis from "./DiagnosisAnalysis";
+import { useEffect, useMemo, useState, useRef } from "react";
 import {
   LayoutDashboard, ScanSearch, Layers3, History, ChartNoAxesCombined,
   Sprout, Info, Bell, Search, ChevronDown, ArrowUpRight, Activity,
@@ -13,7 +14,7 @@ import {
 } from "recharts";
 import "./App.css";
 
-const API = "http://localhost:8000";
+const API = import.meta.env.VITE_API_URL || "http://localhost:8000";
 
 const navigation = [
   ["Dashboard", LayoutDashboard],
@@ -32,7 +33,7 @@ const demoActivity = [
 
 function percent(v) {
   const n = Number(v);
-  return Number.isFinite(n) ? `${n.toFixed(1)}%` : "—";
+  return Number.isFinite(n) ? `${n.toFixed(1)}%` : "â€”";
 }
 
 function probability(record) {
@@ -53,6 +54,7 @@ function normalizeRecord(r, i) {
 }
 
 function App() {
+  const fileInputRef = useRef(null);
   const [page, setPage] = useState("Dashboard");
   const [mobileOpen, setMobileOpen] = useState(false);
   const [apiOnline, setApiOnline] = useState(false);
@@ -246,7 +248,7 @@ function App() {
         <div className="sidebar-bottom">
           <div className="model-card">
             <div className="model-heading"><span className={`pulse ${apiOnline ? "" : "offline"}`}/>{apiOnline ? "MODEL ONLINE" : "API OFFLINE"}</div>
-            <strong>{health?.model || "SVM · RBF Kernel"}</strong>
+            <strong>{health?.model || "SVM Â· RBF Kernel"}</strong>
             <div className="model-meta"><span>{health?.classes?.length || 2} classes</span><span>{health?.features || 16} features</span></div>
             <div className="model-bar"><i/></div>
           </div>
@@ -275,7 +277,7 @@ function App() {
         {page === "Dashboard" && <div className="content">
           <section className="welcome-row">
             <div><div className="eyebrow"><span className="eyebrow-line"/> APPLE LEAF INTELLIGENCE</div>
-              <h1>Your orchard at a glance <span className="wave">✦</span></h1>
+              <h1>Your orchard at a glance <span className="wave">âœ¦</span></h1>
               <p>Live insights from your AgriScan diagnosis records.</p>
             </div>
             <button className="primary-button" onClick={() => setPage("AI Diagnosis")}><ScanSearch size={17}/> New diagnosis <ArrowUpRight size={16}/></button>
@@ -284,7 +286,7 @@ function App() {
             <Metric label="Total scans" value={totalScans} note="Saved diagnosis records" icon={ScanSearch} color="mint"/>
             <Metric label="Healthy leaves" value={healthyCount} note="Classified as healthy" icon={ShieldCheck} color="green"/>
             <Metric label="Apple Scab" value={scabCount} note="Classified as scab" icon={Activity} color="rose"/>
-            <Metric label="Scab rate" value={totalScans ? percent(scabCount / totalScans * 100) : "—"} note="Among recorded scans" icon={ChartNoAxesCombined} color="violet"/>
+            <Metric label="Scab rate" value={totalScans ? percent(scabCount / totalScans * 100) : "â€”"} note="Among recorded scans" icon={ChartNoAxesCombined} color="violet"/>
           </section>
           <section className="dashboard-grid">
             <div className="glass-panel trend-panel">
@@ -320,11 +322,29 @@ function App() {
           <SectionHero kicker="IMAGE DIAGNOSTICS" title="AI disease diagnosis" subtitle="Upload or capture an apple leaf image and run your trained SVM model."/>
           <div className="diagnosis-layout">
             <div className="glass-panel upload-panel">
-              <div className="panel-heading"><div><span className="eyebrow">SPECIMEN INPUT</span><h2>Upload leaf image</h2><p>JPG, PNG or WEBP · RGB image</p></div></div>
+              <div className="panel-heading"><div><span className="eyebrow">SPECIMEN INPUT</span><h2>Upload leaf image</h2><p>JPG, PNG or WEBP Â· RGB image</p></div></div>
               <label className="dropzone">
-                <input type="file" accept="image/png,image/jpeg,image/webp" onChange={e=>selectFile(e.target.files?.[0])}/>
+                <input
+                  ref={fileInputRef}
+                  type="file"
+                  accept="image/png,image/jpeg,image/webp"
+                  onChange={e=>{
+                    const selected = e.target.files?.[0];
+                    if (selected) selectFile(selected);
+                    e.target.value = "";
+                  }}
+                />
                 {preview ? <img src={preview} alt="Selected apple leaf"/> : <><div className="upload-icon"><Upload size={25}/></div><strong>Drop your leaf image here</strong><span>or click to browse files</span></>}
               </label>
+              {file && (
+                <button
+                  type="button"
+                  className="secondary-button replace-image-button"
+                  onClick={() => fileInputRef.current?.click()}
+                >
+                  <Upload size={15}/> Upload another image
+                </button>
+              )}
               {file && <div className="file-row"><ImageIcon size={17}/><span>{file.name}</span><CheckCircle2 size={17}/><button className="clear-file" onClick={()=>{setFile(null);setPreview("");setResult(null)}}><X size={15}/></button></div>}
               <div className="button-row">
                 <button className="primary-button full-button" disabled={!file || loading || !apiOnline} onClick={()=>analyzeImage()}>{loading ? <RefreshCw className="spin"/> : <ScanSearch size={17}/>} {loading ? "Analyzing specimen..." : "Run AI diagnosis"}</button>
@@ -347,7 +367,11 @@ function App() {
                 <div className="notice">{result.prediction === "Healthy" ? "Continue routine monitoring of the plant." : "Inspect for olive-brown to dark lesions. Check nearby leaves and seek expert confirmation before treatment."}</div>
               </div>
             </div>
-            <details className="feature-details"><summary>View extracted feature data</summary><pre>{JSON.stringify(result.features,null,2)}</pre></details>
+            <DiagnosisAnalysis
+  result={result}
+  imageUrl={preview}
+  fileName={file?.name || "Uploaded image"}
+/>
           </div>}
           <Footer/>
         </div>}
@@ -355,11 +379,17 @@ function App() {
         {page === "Batch Diagnosis" && <div className="content section-content">
           <SectionHero kicker="MULTI-IMAGE WORKFLOW" title="Batch diagnosis" subtitle="Analyze multiple apple leaf images sequentially using your trained model."/>
           <div className="glass-panel batch-panel">
-            <label className="dropzone batch-drop"><input type="file" accept="image/png,image/jpeg,image/webp" multiple onChange={e=>{setBatchFiles(Array.from(e.target.files||[]));setBatchResults([])}}/><div className="upload-icon"><Layers3 size={25}/></div><strong>{batchFiles.length ? `${batchFiles.length} images selected` : "Choose multiple leaf images"}</strong><span>Click to browse · Up to 20 images recommended</span></label>
+            <label className="dropzone batch-drop"><input type="file" accept="image/png,image/jpeg,image/webp" multiple onChange={e=>{setBatchFiles(Array.from(e.target.files||[]));setBatchResults([])}}/><div className="upload-icon"><Layers3 size={25}/></div><strong>{batchFiles.length ? `${batchFiles.length} images selected` : "Choose multiple leaf images"}</strong><span>Click to browse Â· Up to 20 images recommended</span></label>
             <div className="button-row"><button className="primary-button" disabled={!batchFiles.length || batchBusy || !apiOnline} onClick={analyzeBatch}>{batchBusy ? <RefreshCw className="spin"/> : <ScanSearch/>} {batchBusy ? `Analyzing ${batchProgress}%` : "Analyze batch"}</button><button className="secondary-button" onClick={()=>{setBatchFiles([]);setBatchResults([])}}>Clear selection</button></div>
             {batchBusy && <div className="progress-track"><i style={{width:`${batchProgress}%`}}/></div>}
           </div>
-          {batchResults.length>0 && <div className="glass-panel recent-panel"><div className="panel-heading"><div><span className="eyebrow">BATCH REPORT</span><h2>Analysis results</h2><p>{batchResults.filter(x=>x.ok).length} successful · {batchResults.filter(x=>!x.ok).length} failed</p></div><button className="secondary-button" onClick={()=>downloadCSV(batchResults.filter(x=>x.ok).map(normalizeRecord),"agriscan_batch.csv")}><Download size={15}/> Export CSV</button></div><RecordTable rows={batchResults.map(normalizeRecord)}/></div>}
+          {batchResults.length > 0 && <BatchReport
+            rows={batchResults.map(normalizeRecord)}
+            onExport={() => downloadCSV(
+              batchResults.filter(x => x.ok).map(normalizeRecord),
+              "agriscan_batch.csv"
+            )}
+          />}
           <Footer/>
         </div>}
 
@@ -372,28 +402,222 @@ function App() {
         </div>}
 
         {page === "Model Analytics" && <div className="content section-content">
-          <SectionHero kicker="MODEL TRANSPARENCY" title="Model analytics" subtitle="Understand the model architecture, evaluation results and actual scan distribution."/>
-          <div className="metric-grid"><Metric label="Algorithm" value="SVM · RBF" icon={BrainCircuit} color="mint"/><Metric label="Input features" value={health?.features || 16} icon={Activity} color="green"/><Metric label="Classes" value="2" icon={Leaf} color="rose"/><Metric label="Recorded scans" value={totalScans} icon={Database} color="violet"/></div>
-          <div className="dashboard-grid">
-            <div className="glass-panel trend-panel"><span className="eyebrow">RECORDED EVALUATION</span><h2>Model performance</h2><p>Previously recorded project evaluation metrics</p><div className="evaluation-list">{[["Accuracy",97.03],["Precision",94.02],["Recall",95.43],["F1 score",94.69],["ROC-AUC",99.58]].map(([name,val])=><div className="evaluation-row" key={name}><span>{name}</span><strong>{val}%</strong><div className="eval-track"><i style={{width:`${val}%`}}/></div></div>)}</div><p className="fine-print">These are previously recorded cross-validation metrics, not a fresh evaluation on an independent orchard dataset.</p></div>
-            <div className="glass-panel distribution-panel"><span className="eyebrow">LIVE CLASS COUNTS</span><h2>Saved scan distribution</h2><p>From your actual scan history</p>{totalScans ? <div className="donut-wrap"><ResponsiveContainer width="100%" height="100%"><PieChart><Pie data={distribution} dataKey="value" innerRadius={60} outerRadius={88} paddingAngle={4}>{distribution.map(d=><Cell key={d.name} fill={d.color}/>)}</Pie><Tooltip/></PieChart></ResponsiveContainer><div className="donut-center"><strong>{totalScans}</strong><span>Scans</span></div></div> : <Empty text="Run diagnoses to populate this chart."/>}<div className="distribution-legend"><div><i className="legend-dot mint-dot"/>Healthy <strong>{healthyCount}</strong></div><div><i className="legend-dot rose-dot"/>Apple Scab <strong>{scabCount}</strong></div></div></div>
-          </div>
-          <div className="glass-panel recent-panel"><span className="eyebrow">MODEL ARCHITECTURE</span><h2>Feature engineering pipeline</h2><div className="feature-groups"><div><strong>06</strong><span>RGB statistics</span></div><div><strong>06</strong><span>HSV statistics</span></div><div><strong>04</strong><span>GLCM texture</span></div></div><p className="fine-print">StandardScaler → SVC with RBF kernel · C=10 · balanced class weights · probability estimates enabled.</p><div className="notice"><AlertTriangle size={18}/> The final model was retrained on the full dataset. Earlier holdout metrics are not an independent evaluation of the deployed model. No Grad-CAM, lesion segmentation or severity estimation is currently implemented.</div></div>
-          <Footer/>
-        </div>}
+  <SectionHero kicker="MODEL TRANSPARENCY" title="Model analytics"
+    subtitle="Explore model architecture, evaluation metrics, feature engineering and actual scan distribution."/>
 
-        {page === "Treatment & Monitoring" && <div className="content section-content">
-          <SectionHero kicker="FIELD REFERENCE" title="Treatment & monitoring" subtitle="Educational Apple Scab information and practical orchard monitoring guidance."/>
-          <div className="treatment-grid">
-            <InfoCard icon={Microscope} title="Recognizing Apple Scab" text="Apple Scab can produce olive-green to dark, velvety lesions on leaves. Symptoms vary with leaf age and infection conditions."/>
-            <InfoCard icon={ThermometerSun} title="Weather awareness" text="Temperature, moisture and leaf-wetness duration influence infection conditions. This prototype does not currently ingest live weather data."/>
-            <InfoCard icon={Droplets} title="Moisture monitoring" text="Record rainfall, irrigation and prolonged leaf wetness. Use local agricultural guidance to interpret orchard conditions."/>
-            <InfoCard icon={Sprout} title="Orchard sanitation" text="Monitor fallen leaves and affected plant material. Sanitation practices should follow local extension recommendations."/>
-          </div>
-          <div className="glass-panel recent-panel"><span className="eyebrow">MONITORING CHECKLIST</span><h2>Field inspection routine</h2><Checklist/><div className="notice"><ShieldCheck size={18}/> Do not apply fungicides based solely on this app's classification. Confirm disease and follow local agricultural expert guidance and product labels.</div></div>
-          <Footer/>
-        </div>}
+  <div className="metric-grid">
+    <Metric label="Algorithm" value="SVM · RBF" icon={BrainCircuit} color="mint"/>
+    <Metric label="Input features" value={health?.features || 16} icon={Activity} color="green"/>
+    <Metric label="Classes" value="2" icon={Leaf} color="rose"/>
+    <Metric label="Recorded scans" value={totalScans} icon={Database} color="violet"/>
+  </div>
 
+  <div className="dashboard-grid">
+    <div className="glass-panel trend-panel">
+      <span className="eyebrow">MODEL EVALUATION</span>
+      <h2>Performance comparison</h2>
+      <p>Recorded cross-validation and image-level holdout metrics</p>
+      <div className="evaluation-table-wrap">
+        <table className="evaluation-table">
+          <thead><tr><th>Metric</th><th>Cross-validation</th><th>Holdout</th></tr></thead>
+          <tbody>
+            {[
+              ["Accuracy",97.03,95.60],
+              ["Precision",94.02,90.77],
+              ["Recall",95.43,93.65],
+              ["F1 score",94.69,92.19],
+              ["ROC-AUC",99.58,98.80]
+            ].map(([name,cv,holdout]) => (
+              <tr key={name}><td>{name}</td><td>{cv.toFixed(2)}%</td><td>{holdout.toFixed(2)}%</td></tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <div className="notice">
+        <AlertTriangle size={18}/>
+        <span>Previously recorded project metrics. The holdout evaluation was image-level, not leaf-, tree- or orchard-level. The final model was retrained on the full dataset. Independent orchard-level validation is still required.</span>
+      </div>
+    </div>
+
+    <div className="glass-panel distribution-panel">
+      <span className="eyebrow">LIVE CLASS COUNTS</span>
+      <h2>Saved scan distribution</h2>
+      <p>Actual records from your SQLite scan history</p>
+      {totalScans ? (
+        <div className="donut-wrap">
+          <ResponsiveContainer width="100%" height="100%">
+            <PieChart>
+              <Pie data={distribution} dataKey="value" innerRadius={60} outerRadius={88} paddingAngle={4}>
+                {distribution.map(d=><Cell key={d.name} fill={d.color}/>)}
+              </Pie>
+              <Tooltip/>
+            </PieChart>
+          </ResponsiveContainer>
+          <div className="donut-center"><strong>{totalScans}</strong><span>Scans</span></div>
+        </div>
+      ) : <Empty text="Run diagnoses to populate this chart."/>}
+      <div className="distribution-legend">
+        <div><i className="legend-dot mint-dot"/>Healthy <strong>{healthyCount}</strong></div>
+        <div><i className="legend-dot rose-dot"/>Apple Scab <strong>{scabCount}</strong></div>
+      </div>
+      <div className="class-percentage-list">
+        <div><span>Healthy share</span><strong>{totalScans ? (healthyCount/totalScans*100).toFixed(1) : "0.0"}%</strong></div>
+        <div><span>Apple Scab share</span><strong>{totalScans ? (scabCount/totalScans*100).toFixed(1) : "0.0"}%</strong></div>
+      </div>
+    </div>
+  </div>
+
+  <div className="glass-panel recent-panel">
+    <span className="eyebrow">FEATURE ENGINEERING</span>
+    <h2>16-feature extraction pipeline</h2>
+    <p>Handcrafted colour and texture descriptors extracted from each leaf image.</p>
+    <div className="feature-groups">
+      <div><strong>06</strong><span>RGB statistics</span></div>
+      <div><strong>06</strong><span>HSV statistics</span></div>
+      <div><strong>04</strong><span>GLCM texture</span></div>
+    </div>
+    <div className="feature-detail-grid">
+      <div><h3>RGB features · 6</h3><p>R_mean · R_std</p><p>G_mean · G_std</p><p>B_mean · B_std</p></div>
+      <div><h3>HSV features · 6</h3><p>H_sin · H_cos</p><p>S_mean · S_std</p><p>V_mean · V_std</p></div>
+      <div><h3>GLCM features · 4</h3><p>Contrast</p><p>Homogeneity</p><p>Energy · Correlation</p></div>
+    </div>
+    <p className="fine-print">RGB channel means and standard deviations · Circular hue representation using sine and cosine · GLCM texture averaged across configured distances and angles.</p>
+  </div>
+
+  <div className="glass-panel recent-panel model-config-panel">
+    <span className="eyebrow">MODEL CONFIGURATION</span>
+    <h2>Training architecture</h2>
+    <div className="model-config-grid">
+      <div><span>Algorithm</span><strong>Support Vector Classifier</strong></div>
+      <div><span>Kernel</span><strong>Radial Basis Function (RBF)</strong></div>
+      <div><span>Regularization C</span><strong>10</strong></div>
+      <div><span>Feature scaler</span><strong>StandardScaler</strong></div>
+      <div><span>Class weighting</span><strong>Balanced</strong></div>
+      <div><span>Probability estimates</span><strong>Enabled</strong></div>
+      <div><span>Random state</span><strong>42</strong></div>
+      <div><span>Training dataset</span><strong>PlantVillage subset</strong></div>
+    </div>
+    <div className="notice">
+      <AlertTriangle size={18}/>
+      <span>The final model was trained using the full feature dataset. Evaluation results above are historical measurements, not a fresh independent evaluation of the deployed model.</span>
+    </div>
+  </div>
+  <Footer/>
+</div>}
+        {page === "Treatment & Monitoring" && <div className="content section-content treatment-page">
+  <SectionHero
+    kicker="FIELD REFERENCE"
+    title="Treatment & monitoring"
+    subtitle="Understand Apple Scab symptoms, explore responsible management practices, and maintain consistent orchard observations."
+  />
+
+  <div className="treatment-intro-grid">
+    <div className="glass-panel treatment-intro-card">
+      <span className="eyebrow">DISEASE IDENTIFICATION</span>
+      <div className="treatment-card-icon"><Microscope size={22}/></div>
+      <h2>Recognizing Apple Scab</h2>
+      <p>Apple Scab is a fungal disease that can affect apple leaves and fruit. Leaf symptoms commonly include olive-green to dark, velvety spots.</p>
+      <ul className="treatment-bullet-list">
+        <li>Inspect both upper and lower leaf surfaces.</li>
+        <li>Look for olive-green, brown or dark lesions.</li>
+        <li>Check nearby leaves for similar symptoms.</li>
+      </ul>
+    </div>
+
+    <div className="glass-panel treatment-intro-card">
+      <span className="eyebrow">CONDITIONS TO WATCH</span>
+      <div className="treatment-card-icon"><ThermometerSun size={22}/></div>
+      <h2>Weather awareness</h2>
+      <p>Wet foliage and suitable temperatures can favour infection. Prolonged leaf wetness is an important condition to monitor.</p>
+      <ul className="treatment-bullet-list">
+        <li>Record rainfall and irrigation.</li>
+        <li>Observe prolonged leaf wetness.</li>
+        <li>Note periods of humid or rainy weather.</li>
+      </ul>
+      <p className="treatment-muted">Live weather data is not currently connected to AgriScan.</p>
+    </div>
+  </div>
+
+  <section className="treatment-section">
+    <div className="treatment-section-heading">
+      <span className="eyebrow">MANAGEMENT GUIDE</span>
+      <h2>Responsible disease management</h2>
+      <p>General educational practices for Apple Scab management. Actual decisions should follow local agricultural recommendations.</p>
+    </div>
+
+    <div className="treatment-management-grid">
+      <article className="glass-panel treatment-management-card">
+        <div className="treatment-card-icon"><Sprout size={22}/></div>
+        <span className="treatment-step">01 · ORCHARD HYGIENE</span>
+        <h3>Manage fallen leaves</h3>
+        <p>Monitor fallen infected leaves and plant debris. Appropriate removal or decomposition practices can help reduce sources of fungal inoculum.</p>
+      </article>
+
+      <article className="glass-panel treatment-management-card">
+        <div className="treatment-card-icon"><Droplets size={22}/></div>
+        <span className="treatment-step">02 · MOISTURE MANAGEMENT</span>
+        <h3>Reduce prolonged leaf wetness</h3>
+        <p>Where practical, avoid unnecessary overhead irrigation and consider watering practices that allow foliage to dry more quickly.</p>
+      </article>
+
+      <article className="glass-panel treatment-management-card">
+        <div className="treatment-card-icon"><Leaf size={22}/></div>
+        <span className="treatment-step">03 · CANOPY MANAGEMENT</span>
+        <h3>Maintain airflow</h3>
+        <p>Appropriate pruning and canopy management can improve air circulation and help foliage dry. Follow local orchard management guidance.</p>
+      </article>
+
+      <article className="glass-panel treatment-management-card">
+        <div className="treatment-card-icon"><ShieldCheck size={22}/></div>
+        <span className="treatment-step">04 · EXPERT GUIDANCE</span>
+        <h3>Confirm before treatment</h3>
+        <p>Seek confirmation from an agricultural expert before selecting any fungicide. Follow approved product labels, timing and safety instructions.</p>
+      </article>
+    </div>
+  </section>
+
+  <section className="glass-panel treatment-monitor-panel">
+    <div className="treatment-section-heading">
+      <span className="eyebrow">FIELD MONITORING</span>
+      <h2>Daily orchard inspection</h2>
+      <p>Use this routine when inspecting apple trees. Record observations consistently so changes can be noticed over time.</p>
+    </div>
+
+    <div className="treatment-monitor-grid">
+      <div className="treatment-monitor-step">
+        <span>01</span>
+        <div><h3>Inspect leaves</h3><p>Check upper and lower leaf surfaces for visible lesions.</p></div>
+      </div>
+      <div className="treatment-monitor-step">
+        <span>02</span>
+        <div><h3>Check nearby growth</h3><p>Inspect surrounding leaves and fruit for similar symptoms.</p></div>
+      </div>
+      <div className="treatment-monitor-step">
+        <span>03</span>
+        <div><h3>Record conditions</h3><p>Note rainfall, irrigation, leaf wetness and recent weather.</p></div>
+      </div>
+      <div className="treatment-monitor-step">
+        <span>04</span>
+        <div><h3>Track affected areas</h3><p>Record the tree or orchard block and seek confirmation when needed.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <div className="glass-panel recent-panel treatment-checklist-panel">
+    <div className="panel-heading">
+      <div>
+        <span className="eyebrow">INSPECTION CHECKLIST</span>
+        <h2>Field inspection routine</h2>
+        <p>Mark each task as you complete your inspection.</p>
+      </div>
+      <div className="treatment-card-icon"><CheckCircle2 size={22}/></div>
+    </div>
+    <Checklist/>
+    <div className="notice"><ShieldCheck size={18}/> AgriScan provides preliminary image screening, not a confirmed diagnosis. Do not apply fungicides based solely on its prediction. Confirm disease and follow local agricultural expert guidance and product labels.</div>
+  </div>
+
+  <Footer/>
+</div>}
         {page === "About AgriScan" && <div className="content section-content">
           <SectionHero kicker="PROJECT INFORMATION" title="About AgriScan" subtitle="A machine-learning academic prototype for preliminary apple leaf disease screening."/>
           <div className="glass-panel about-hero"><div className="about-mark"><Leaf size={40}/></div><div><span className="eyebrow">APPLE LEAF INTELLIGENCE</span><h2>Turning leaf images into useful screening signals.</h2><p>AgriScan explores handcrafted image features and supervised machine learning to classify apple leaf images into Healthy and Apple Scab categories.</p></div></div>
@@ -413,7 +637,7 @@ function SectionHero({kicker,title,subtitle}) {
   return <section className="section-hero"><div className="eyebrow"><span className="eyebrow-line"/>{kicker}</div><h1>{title}</h1><p>{subtitle}</p></section>;
 }
 function Empty({text}) { return <div className="empty-state"><Leaf size={25}/><span>{text}</span></div>; }
-function Footer() { return <footer className="footer"><span>AgriScan <b>·</b> Apple Leaf Intelligence</span><span>Academic screening prototype · Not a definitive diagnosis</span></footer>; }
+function Footer() { return <footer className="footer"><span>AgriScan <b>Â·</b> Apple Leaf Intelligence</span><span>Academic screening prototype Â· Not a definitive diagnosis</span></footer>; }
 function QuickAction({icon:Icon,title,detail,onClick}) {
   return <button className="quick-action" onClick={onClick}><div className="quick-icon mint-bg"><Icon/></div><div><strong>{title}</strong><span>{detail}</span></div><ArrowUpRight size={17}/></button>;
 }
@@ -430,6 +654,146 @@ function SpecimenThumb({record}) {
       onError={() => setFailed(true)}/>
   </div>;
 }
+
+function BatchReport({ rows, onExport }) {
+  const successful = rows.filter(row => row.ok);
+  const failed = rows.filter(row => !row.ok);
+  const healthy = successful.filter(row => row.prediction === "Healthy");
+  const scab = successful.filter(row => row.prediction === "Apple Scab");
+  const average = successful.length
+    ? successful.reduce((sum, row) => sum + probability(row), 0) / successful.length
+    : 0;
+
+  function explanation(row) {
+    if (row.prediction === "Healthy") {
+      return {
+        title: "Likely healthy",
+        body: "The model classified this image as Healthy based on its extracted image features. This does not rule out every possible plant problem.",
+        advice: "Continue routine monitoring and inspect other leaves for changes."
+      };
+    }
+    return {
+      title: "Possible Apple Scab",
+      body: "The model classified this image as Apple Scab. This is a screening prediction, not a confirmed biological diagnosis.",
+      advice: "Inspect both leaf surfaces and nearby leaves. Seek expert confirmation before choosing a treatment."
+    };
+  }
+
+  function dateLabel(value) {
+    if (!value || value === "Date unavailable") return "Date unavailable";
+    const normalized = String(value).replace(" ", "T");
+    const date = new Date(normalized);
+    if (Number.isNaN(date.getTime())) return String(value);
+    return date.toLocaleString("en-IN", {
+      day: "2-digit", month: "short", year: "numeric",
+      hour: "2-digit", minute: "2-digit"
+    });
+  }
+
+  function confidenceLabel(value) {
+    if (value >= 85) return "Higher model confidence";
+    if (value >= 65) return "Moderate model confidence";
+    return "Lower model confidence";
+  }
+
+  return (
+    <section className="glass-panel recent-panel batch-report">
+      <div className="panel-heading">
+        <div>
+          <span className="eyebrow">BATCH REPORT</span>
+          <h2>Analysis results</h2>
+          <p>{successful.length} successful Â· {failed.length} failed</p>
+        </div>
+        <button className="secondary-button" onClick={onExport}
+          disabled={!successful.length}>
+          Export complete CSV
+        </button>
+      </div>
+
+      <div className="batch-summary-grid">
+        <div className="batch-summary-card">
+          <span>Images processed</span><strong>{successful.length}</strong>
+        </div>
+        <div className="batch-summary-card">
+          <span>Healthy</span><strong>{healthy.length}</strong>
+        </div>
+        <div className="batch-summary-card">
+          <span>Apple Scab</span><strong>{scab.length}</strong>
+        </div>
+        <div className="batch-summary-card">
+          <span>Average confidence</span>
+          <strong>{successful.length ? `${average.toFixed(1)}%` : "â€”"}</strong>
+        </div>
+      </div>
+
+      <div className="batch-distribution">
+        <div className="batch-distribution-heading">
+          <strong>Classification distribution</strong>
+          <span>{successful.length} successful scans</span>
+        </div>
+        <div className="batch-distribution-track">
+          <i style={{width: `${successful.length ? healthy.length / successful.length * 100 : 0}%`}} />
+        </div>
+        <div className="batch-distribution-legend">
+          <span>Healthy: {healthy.length}</span>
+          <span>Apple Scab: {scab.length}</span>
+        </div>
+      </div>
+
+      <div className="batch-detail-list">
+        {rows.map((row, index) => {
+          if (!row.ok) {
+            return (
+              <article className="batch-result-card batch-failed" key={row.id || index}>
+                <div className="batch-result-top">
+                  <strong>{row.filename}</strong>
+                  <span className="status-pill scab">Failed</span>
+                </div>
+                <p>{row.error || "This image could not be processed."}</p>
+              </article>
+            );
+          }
+
+          const info = explanation(row);
+          const confidence = probability(row);
+
+          return (
+            <details className="batch-result-card" key={row.id || index}>
+              <summary>
+                <span className="batch-result-name">
+                  <strong>{row.filename}</strong>
+                  <small>{dateLabel(row.created_at)}</small>
+                </span>
+                <span className={`status-pill ${row.prediction === "Healthy" ? "healthy" : "scab"}`}>
+                  {row.prediction}
+                </span>
+                <strong className="confidence">{percent(confidence)}</strong>
+                <span className="batch-expand-label">Details</span>
+              </summary>
+              <div className="batch-explanation">
+                <h3>{info.title}</h3>
+                <p>{info.body}</p>
+                <div className="batch-confidence-note">
+                  <strong>{confidenceLabel(confidence)}</strong>
+                  <span>{percent(confidence)} model probability estimate. It is not a guarantee of diagnostic accuracy.</span>
+                </div>
+                <div className="batch-advice">
+                  <strong>Recommended next step</strong>
+                  <p>{info.advice}</p>
+                </div>
+              </div>
+            </details>
+          );
+        })}
+      </div>
+      <p className="batch-report-disclaimer">
+        AgriScan screens for Healthy and Apple Scab only. Model confidence is not a
+        confirmed diagnosis. Consult a qualified agricultural expert before treatment.
+      </p>
+    </section>
+  );
+}
+
 function RecordTable({rows}) {
   if (!rows.length) return <Empty text="No matching scan records. Run a diagnosis or adjust your search."/>;
   return <div className="table-wrap"><table><thead><tr><th>SPECIMEN</th><th>CLASSIFICATION</th><th>CONFIDENCE</th><th>SCANNED</th></tr></thead><tbody>{rows.map((r,i)=><tr key={r.id || i}><td><div className="specimen"><SpecimenThumb record={r}/><strong>{r.filename}</strong></div></td><td><span className={`status-pill ${r.prediction==="Healthy"?"healthy":"scab"}`}>{r.prediction}</span></td><td className="confidence">{percent(probability(r))}</td><td className="muted-cell">{r.created_at}</td></tr>)}</tbody></table></div>;
