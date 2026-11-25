@@ -37,19 +37,21 @@ def initialize_database():
 def save_prediction(filename, prediction, healthy_probability,
                     scab_probability, image_data=None, image_mime=None):
     initialize_database()
+    created_at = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
     with get_connection() as connection:
-        connection.execute("""
+        cursor = connection.execute("""
             INSERT INTO prediction_history (
                 filename, prediction, healthy_probability,
                 scab_probability, created_at, image_data, image_mime
             ) VALUES (?, ?, ?, ?, ?, ?, ?)
         """, (
             str(filename), str(prediction), float(healthy_probability),
-            float(scab_probability), datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
+            float(scab_probability), created_at,
             sqlite3.Binary(image_data) if image_data else None,
             str(image_mime) if image_mime else None
         ))
         connection.commit()
+        return {"id": cursor.lastrowid, "created_at": created_at}
 
 def get_prediction_history(limit=500):
     initialize_database()
