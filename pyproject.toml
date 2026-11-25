@@ -1,2 +1,18 @@
+[project]
+name = "agriscan"
+version = "1.0.0"
+requires-python = ">=3.13"
+dependencies = [
+    "numpy>=2.0.0",
+    "Pillow>=10.0.0",
+    "scikit-learn==1.8.0",
+    "scikit-image>=0.24.0",
+    "joblib>=1.4.0",
+    "fastapi>=0.115.0",
+    "python-multipart>=0.0.9",
+    "supabase",
+    "python-dotenv",
+]
+
 [tool.vercel]
 entrypoint = "api:app"
