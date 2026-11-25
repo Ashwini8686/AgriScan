@@ -5,7 +5,7 @@ import joblib
 import numpy as np
 from PIL import Image
 
-from src.feature_extraction import extract_features
+from src.feature_extraction import extract_features, FEATURE_COLUMNS
 
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
@@ -53,12 +53,13 @@ def predict_image(image_input, model=None):
     if features.shape != (1, 16):
         raise ValueError("Expected exactly 16 extracted features.")
 
-    predicted_class = int(model.predict(features)[0])
+    feature_array = np.asarray(features, dtype=np.float64)
+    predicted_class = int(model.predict(feature_array)[0])
 
     if predicted_class not in CLASS_MAPPING:
         raise ValueError(f"Unknown model class: {predicted_class}")
 
-    probabilities = model.predict_proba(features)[0]
+    probabilities = model.predict_proba(feature_array)[0]
 
     healthy_probability = 0.0
     scab_probability = 0.0

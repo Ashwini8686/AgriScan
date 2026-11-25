@@ -1,91 +1,184 @@
-﻿import sqlite3
+﻿import os
+import uuid
 from pathlib import Path
-from datetime import datetime
-import pandas as pd
+
+from dotenv import load_dotenv
+from supabase import create_client
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
-DB_PATH = ROOT_DIR / "app" / "data" / "agriscan_history.db"
+load_dotenv(ROOT_DIR / ".env")
 
-def get_connection():
-    DB_PATH.parent.mkdir(parents=True, exist_ok=True)
-    connection = sqlite3.connect(DB_PATH, timeout=30)
-    connection.row_factory = sqlite3.Row
-    return connection
+SUPABASE_URL = os.environ["SUPABASE_URL"].strip()
+SUPABASE_SECRET_KEY = os.environ["SUPABASE_SECRET_KEY"].strip()
+SUPABASE_BUCKET = os.getenv("SUPABASE_BUCKET", "agriscan-images").strip()
+
+supabase = create_client(SUPABASE_URL, SUPABASE_SECRET_KEY)
+storage = supabase.storage.from_(SUPABASE_BUCKET)
+
+MIME_EXTENSIONS = {
+    "image/jpeg": "jpg",
+    "image/png": "png",
+    "image/webp": "webp",
+}
+
 
 def initialize_database():
-    with get_connection() as connection:
-        connection.execute("""
-            CREATE TABLE IF NOT EXISTS prediction_history (
-                id INTEGER PRIMARY KEY AUTOINCREMENT,
-                filename TEXT NOT NULL,
-                prediction TEXT NOT NULL,
-                healthy_probability REAL NOT NULL,
-                scab_probability REAL NOT NULL,
-                created_at TEXT NOT NULL
-            )
-        """)
-        columns = {
-            row["name"]
-            for row in connection.execute("PRAGMA table_info(prediction_history)")
-        }
-        if "image_data" not in columns:
-            connection.execute("ALTER TABLE prediction_history ADD COLUMN image_data BLOB")
-        if "image_mime" not in columns:
-            connection.execute("ALTER TABLE prediction_history ADD COLUMN image_mime TEXT")
-        connection.commit()
+    """Verify that the Supabase prediction table is accessible."""
+    supabase.table("prediction_history").select("id").limit(1).execute()
 
-def save_prediction(filename, prediction, healthy_probability,
-                    scab_probability, image_data=None, image_mime=None):
-    initialize_database()
-    created_at = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
-    with get_connection() as connection:
-        cursor = connection.execute("""
-            INSERT INTO prediction_history (
-                filename, prediction, healthy_probability,
-                scab_probability, created_at, image_data, image_mime
-            ) VALUES (?, ?, ?, ?, ?, ?, ?)
-        """, (
-            str(filename), str(prediction), float(healthy_probability),
-            float(scab_probability), created_at,
-            sqlite3.Binary(image_data) if image_data else None,
-            str(image_mime) if image_mime else None
-        ))
-        connection.commit()
-        return {"id": cursor.lastrowid, "created_at": created_at}
+
+def save_prediction(
+    filename,
+    prediction,
+    healthy_probability,
+    scab_probability,
+    image_data=None,
+    image_mime=None,
+):
+    image_path = None
+
+    if image_data:
+        if image_mime not in MIME_EXTENSIONS:
+            raise ValueError("Unsupported image MIME type.")
+
+        image_path = (
+            f"uploads/{uuid.uuid4().hex}.{MIME_EXTENSIONS[image_mime]}"
+        )
+
+        storage.upload(
+            image_path,
+            bytes(image_data),
+            {
+                "content-type": image_mime,
+                "upsert": "false",
+            },
+        )
+
+    payload = {
+        "filename": str(filename),
+        "prediction": str(prediction),
+        "healthy_probability": float(healthy_probability) / 100.0,
+        "scab_probability": float(scab_probability) / 100.0,
+        "image_path": image_path,
+        "image_mime": image_mime if image_path else None,
+    }
+
+    try:
+        response = (
+            supabase.table("prediction_history")
+            .insert(payload)
+            .execute()
+        )
+    except Exception:
+        if image_path:
+            try:
+                storage.remove([image_path])
+            except Exception:
+                pass
+        raise
+
+    record = response.data[0]
+
+    return {
+        "id": record["id"],
+        "created_at": record["created_at"],
+    }
+
 
 def get_prediction_history(limit=500):
-    initialize_database()
     limit = max(1, min(int(limit), 5000))
-    with get_connection() as connection:
-        rows = connection.execute("""
-            SELECT id, filename, prediction, healthy_probability,
-                   scab_probability, created_at
-            FROM prediction_history
-            ORDER BY id DESC LIMIT ?
-        """, (limit,)).fetchall()
-    return pd.DataFrame([dict(row) for row in rows])
+
+    response = (
+        supabase.table("prediction_history")
+        .select(
+            "id,filename,prediction,healthy_probability,"
+            "scab_probability,created_at"
+        )
+        .order("created_at", desc=True)
+        .order("id", desc=True)
+        .limit(limit)
+        .execute()
+    )
+
+    records = response.data or []
+
+    for record in records:
+        record["healthy_probability"] = (
+            float(record["healthy_probability"]) * 100.0
+        )
+        record["scab_probability"] = (
+            float(record["scab_probability"]) * 100.0
+        )
+
+    return records
+
 
 def get_prediction_image(record_id):
-    initialize_database()
-    with get_connection() as connection:
-        row = connection.execute("""
-            SELECT image_data, image_mime
-            FROM prediction_history WHERE id = ?
-        """, (int(record_id),)).fetchone()
-    if not row or not row["image_data"]:
-        return None
-    return bytes(row["image_data"]), row["image_mime"] or "image/jpeg"
+    response = (
+        supabase.table("prediction_history")
+        .select("image_path,image_mime")
+        .eq("id", int(record_id))
+        .limit(1)
+        .execute()
+    )
 
-def clear_prediction_history():
-    initialize_database()
-    with get_connection() as connection:
-        connection.execute("DELETE FROM prediction_history")
-        connection.commit()
+    if not response.data:
+        return None
+
+    record = response.data[0]
+    image_path = record.get("image_path")
+
+    if not image_path:
+        return None
+
+    image_data = storage.download(image_path)
+
+    return bytes(image_data), record.get("image_mime") or "image/jpeg"
+
 
 def delete_prediction(record_id):
-    initialize_database()
-    with get_connection() as connection:
-        connection.execute(
-            "DELETE FROM prediction_history WHERE id = ?", (int(record_id),)
-        )
-        connection.commit()
+    record = (
+        supabase.table("prediction_history")
+        .select("image_path")
+        .eq("id", int(record_id))
+        .limit(1)
+        .execute()
+    )
+
+    if not record.data:
+        return
+
+    image_path = record.data[0].get("image_path")
+
+    if image_path:
+        storage.remove([image_path])
+
+    supabase.table("prediction_history").delete().eq(
+        "id", int(record_id)
+    ).execute()
+
+
+def clear_prediction_history():
+    response = (
+        supabase.table("prediction_history")
+        .select("id,image_path")
+        .limit(5000)
+        .execute()
+    )
+
+    records = response.data or []
+
+    paths = [
+        record["image_path"]
+        for record in records
+        if record.get("image_path")
+    ]
+
+    for start in range(0, len(paths), 100):
+        storage.remove(paths[start:start + 100])
+
+    for start in range(0, len(records), 100):
+        ids = [record["id"] for record in records[start:start + 100]]
+        supabase.table("prediction_history").delete().in_(
+            "id", ids
+        ).execute()

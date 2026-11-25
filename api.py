@@ -2,7 +2,6 @@ from datetime import datetime
 import os
 from io import BytesIO
 from functools import lru_cache
-import pandas as pd
 from PIL import Image
 from fastapi import FastAPI, UploadFile, File, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
@@ -117,10 +116,9 @@ def prediction_image(record_id: int):
 def history():
     try:
         records = get_prediction_history(limit=500)
-        if records is None or records.empty:
+        if not records:
             return {"records": [], "total": 0}
-        records = records.astype(object).where(pd.notna(records), None)
-        return {"records": records.to_dict(orient="records"), "total": len(records)}
+        return {"records": records, "total": len(records)}
     except Exception as exc:
         raise HTTPException(status_code=500, detail=str(exc))
 
@@ -128,11 +126,11 @@ def history():
 def metrics():
     try:
         records = get_prediction_history(limit=500)
-        if records is None or records.empty:
+        if not records:
             return {"total_scans": 0, "healthy": 0, "apple_scab": 0, "scab_rate": 0}
         total = len(records)
-        scab = int((records["prediction"] == "Apple Scab").sum())
-        healthy = int((records["prediction"] == "Healthy").sum())
+        scab = sum(r["prediction"] == "Apple Scab" for r in records)
+        healthy = sum(r["prediction"] == "Healthy" for r in records)
         return {
             "total_scans": total,
             "healthy": healthy,
