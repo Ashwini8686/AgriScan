@@ -74,3 +74,9 @@ update_requirements.py
 # Python cache and test artifacts
 .pytest_cache/
 __pycache__/
+
+# Temporary frontend development files
+*.batch-report-backup
+*-backup
+frontend/fix_replace_image.py
+frontend/rename_upload_button.py
