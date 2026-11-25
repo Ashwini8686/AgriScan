@@ -1,4 +1,6 @@
-﻿from io import BytesIO
+from datetime import datetime
+import os
+from io import BytesIO
 from functools import lru_cache
 import pandas as pd
 from PIL import Image
@@ -16,7 +18,14 @@ app = FastAPI(title="AgriScan API", version="1.1.0")
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:5173", "http://127.0.0.1:5173"],
+    allow_origins=[
+        origin.strip()
+        for origin in os.getenv(
+            "AGRISCAN_ALLOWED_ORIGINS",
+            "http://localhost:5173,http://127.0.0.1:5173"
+        ).split(",")
+        if origin.strip()
+    ],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -59,7 +68,7 @@ async def predict(file: UploadFile = File(...)):
         healthy = float(result["healthy_probability"])
         scab = float(result["scab_probability"])
 
-        save_prediction(
+        saved_record = save_prediction(
             file.filename or "uploaded_leaf",
             prediction,
             healthy,
@@ -83,6 +92,8 @@ async def predict(file: UploadFile = File(...)):
             "predicted_label": str(result.get("predicted_label", prediction)),
             "healthy_probability": healthy,
             "scab_probability": scab,
+            "id": saved_record["id"],
+            "created_at": saved_record["created_at"],
             "features": features,
         }
     except HTTPException:
