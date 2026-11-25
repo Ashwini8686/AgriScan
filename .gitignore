@@ -46,3 +46,31 @@ frontend/.env.*
 
 # Build and cache files
 .cache/
+
+# Allow safe environment templates
+!.env.example
+!frontend/.env.example
+
+# Temporary and generated development files
+*.backup
+*.bak
+*.before-*
+*.batch-backup
+*.analytics-backup
+*.treatment-backup
+*_backup.*
+*_backup
+*_task*.py
+
+# Temporary development scripts
+add_test_dependency.py
+configure_api_url.py
+configure_cors.py
+fix_batch_timestamp.py
+implement_batch_report.py
+integrate_diagnosis.py
+update_requirements.py
+
+# Python cache and test artifacts
+.pytest_cache/
+__pycache__/
