@@ -539,10 +539,64 @@ select {
 }
 .app-shell[data-page="batch-diagnosis"] .batch-panel,
 .app-shell[data-page="batch-diagnosis"] .recent-panel {
-  background:linear-gradient(140deg,rgba(44,40,88,.94),rgba(24,39,70,.94));
-  border:1px solid rgba(166,151,255,.34);
-  border-radius:20px;
-  box-shadow:0 18px 48px rgba(0,0,0,.23);
+  background:linear-gradient(145deg,rgba(19,53,39,.92),rgba(9,29,22,.94));
+  border:1px solid rgba(105,205,151,.24);
+  border-radius:18px;
+  box-shadow:0 18px 48px rgba(0,0,0,.22);
+}
+.batch-summary-grid {
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:12px;
+  margin:22px 0;
+}
+.batch-summary-card {
+  padding:15px;
+  border:1px solid rgba(126,211,165,.16);
+  background:rgba(83,181,124,.07);
+  border-radius:12px;
+}
+.batch-summary-card span,.batch-summary-card strong {display:block}
+.batch-summary-card span {font-size:10px;color:#91b3a0}
+.batch-summary-card strong {font:800 23px Manrope;color:#9aebbd;margin-top:7px}
+.batch-distribution {padding:16px;border:1px solid #ffffff12;border-radius:12px;margin-bottom:17px}
+.batch-distribution-heading,.batch-distribution-legend {
+  display:flex;justify-content:space-between;gap:10px;font-size:10px
+}
+.batch-distribution-heading span,.batch-distribution-legend {color:#91aa9c}
+.batch-distribution-track {height:9px;border-radius:20px;background:#ed82952b;overflow:hidden;margin:13px 0 9px}
+.batch-distribution-track i {display:block;height:100%;background:#66dca2;border-radius:20px}
+.batch-detail-list {display:grid;gap:10px}
+.batch-result-card {
+  border:1px solid rgba(126,211,165,.16);
+  background:rgba(6,24,17,.46);
+  border-radius:12px;
+  padding:14px 16px;
+}
+.batch-result-card summary {
+  display:grid;grid-template-columns:minmax(180px,1fr) auto auto auto;
+  align-items:center;gap:16px;cursor:pointer;list-style:none
+}
+.batch-result-card summary::-webkit-details-marker {display:none}
+.batch-result-name strong,.batch-result-name small {display:block;overflow-wrap:anywhere}
+.batch-result-name strong {font-size:11px;color:#e0f0e6}
+.batch-result-name small {font-size:9px;color:#819b90;margin-top:5px}
+.batch-expand-label {font-size:9px;color:#7bdca9}
+.batch-explanation {border-top:1px solid #ffffff12;margin-top:14px;padding-top:14px}
+.batch-explanation h3 {font:700 16px Manrope;color:#8de8b5;margin:0 0 8px}
+.batch-explanation p,.batch-report-disclaimer {font-size:10px;line-height:1.7;color:#a0b9aa}
+.batch-confidence-note,.batch-advice {
+  display:grid;gap:5px;padding:12px;margin-top:11px;border-radius:9px;
+  background:#62dca50b;border:1px solid #62dca51c
+}
+.batch-confidence-note strong,.batch-advice strong {font-size:10px;color:#8de8b5}
+.batch-confidence-note span,.batch-advice p {font-size:10px;color:#a0b9aa;margin:0;line-height:1.6}
+.batch-failed p {font-size:10px;color:#f0a0a8}
+.batch-report-disclaimer {margin-top:16px}
+@media(max-width:760px) {
+  .batch-summary-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .batch-result-card summary {grid-template-columns:minmax(0,1fr) auto;gap:9px}
+  .batch-result-card summary .confidence {text-align:right}
 }
 .app-shell[data-page="batch-diagnosis"] .batch-drop {
   background:rgba(150,130,255,.08);
@@ -636,4 +690,554 @@ select {
   .app-shell[data-page] .main-area {
     background-attachment:scroll;
   }
+}
+/* AgriScan diagnosis analysis — unified dark-green theme */
+.diagnosis-analysis {
+  display: grid;
+  gap: 22px;
+  margin-top: 24px;
+  color: #e8f2e9;
+}
+
+.diagnosis-analysis .analysis-section {
+  padding: 26px;
+  border: 1px solid rgba(132, 181, 139, .22);
+  border-radius: 20px;
+  background: linear-gradient(145deg, rgba(22, 53, 37, .96), rgba(13, 37, 26, .97));
+  box-shadow: 0 14px 36px rgba(0, 0, 0, .16);
+}
+
+.analysis-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 22px;
+}
+
+.analysis-heading h2 {
+  margin: 7px 0;
+  color: #f0f7ef;
+  font-size: 21px;
+}
+
+.analysis-heading p,
+.analysis-muted {
+  margin: 0;
+  color: #a9c2ae;
+  font-size: 13px;
+}
+
+.analysis-kicker {
+  color: #8fc99b;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.8px;
+}
+
+.analysis-status {
+  flex-shrink: 0;
+  padding: 9px 13px;
+  border: 1px solid rgba(143, 201, 155, .3);
+  border-radius: 30px;
+  color: #bce8c3;
+  background: rgba(91, 153, 104, .13);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.analysis-status.diseased,
+.analysis-status.uncertain {
+  color: #f1c49d;
+  border-color: rgba(222, 165, 111, .3);
+  background: rgba(185, 117, 58, .12);
+}
+
+.threshold-control {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 8px 16px;
+  align-items: center;
+  padding: 17px;
+  margin-bottom: 22px;
+  border-radius: 14px;
+  background: rgba(5, 23, 15, .38);
+}
+
+.threshold-control div {
+  display: grid;
+  gap: 5px;
+}
+
+.threshold-control div strong,
+.threshold-control > strong {
+  color: #e7f2e8;
+  font-size: 13px;
+}
+
+.threshold-control span {
+  color: #9eb6a3;
+  font-size: 12px;
+}
+
+.threshold-control input {
+  grid-column: 1 / -1;
+  width: 100%;
+  accent-color: #83c792;
+  cursor: pointer;
+}
+
+.analysis-probabilities {
+  display: grid;
+  gap: 17px;
+}
+
+.analysis-probability-label {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  color: #d9e9dc;
+  font-size: 13px;
+}
+
+.analysis-track {
+  height: 9px;
+  overflow: hidden;
+  border-radius: 20px;
+  background: rgba(0, 0, 0, .28);
+}
+
+.analysis-track span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #4d9b65, #a3d8a8);
+}
+
+.analysis-notice,
+.analysis-explanation {
+  margin-top: 20px;
+  padding: 17px;
+  border: 1px solid rgba(140, 190, 145, .2);
+  border-radius: 13px;
+  background: rgba(7, 29, 18, .42);
+  color: #d7e9da;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.analysis-disclaimer {
+  margin: 14px 0 0;
+  color: #9db4a2;
+  font-size: 11px;
+  line-height: 1.65;
+}
+
+.analysis-metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 13px;
+}
+
+.analysis-metric {
+  display: grid;
+  gap: 9px;
+  min-width: 0;
+  padding: 16px;
+  border: 1px solid rgba(132, 181, 139, .17);
+  border-radius: 13px;
+  background: rgba(5, 23, 15, .34);
+}
+
+.analysis-metric span {
+  color: #a9c2ae;
+  font-size: 11px;
+}
+
+.analysis-metric strong {
+  overflow-wrap: anywhere;
+  color: #edf6ed;
+  font-size: 16px;
+}
+
+.analysis-metric small {
+  color: #8fc99b;
+  font-size: 11px;
+}
+
+.analysis-charts-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.analysis-chart-card {
+  min-width: 0;
+  padding: 17px;
+  border: 1px solid rgba(132, 181, 139, .17);
+  border-radius: 14px;
+  background: rgba(5, 23, 15, .34);
+}
+
+.analysis-chart-card h4 {
+  margin: 0 0 12px;
+  color: #dcecdf;
+  font-size: 13px;
+}
+
+.analysis-chart {
+  width: 100%;
+  height: 220px;
+}
+
+.feature-table-wrap {
+  overflow-x: auto;
+  border: 1px solid rgba(132, 181, 139, .17);
+  border-radius: 13px;
+}
+
+.analysis-feature-table {
+  width: 100%;
+  min-width: 720px;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+
+.analysis-feature-table th {
+  padding: 13px;
+  color: #bfe2c4;
+  background: rgba(5, 23, 15, .6);
+  text-align: left;
+  white-space: nowrap;
+}
+
+.analysis-feature-table td {
+  padding: 12px 13px;
+  border-top: 1px solid rgba(132, 181, 139, .12);
+  color: #d5e5d8;
+  line-height: 1.5;
+}
+
+.analysis-feature-table td:nth-child(1),
+.analysis-feature-table td:nth-child(3) {
+  color: #a9d9b0;
+  font-family: monospace;
+}
+
+.analysis-explanation p {
+  margin: 0 0 13px;
+}
+
+.analysis-explanation strong {
+  color: #a9d9b0;
+}
+
+.app-shell[data-page="ai-diagnosis"] .main-area {
+  background:
+    radial-gradient(ellipse at 15% 0%, rgba(51, 112, 68, .19), transparent 48%),
+    linear-gradient(145deg, #0c1e15, #10271b 55%, #0b1b13) !important;
+}
+
+.app-shell[data-page="ai-diagnosis"] .topbar {
+  background: rgba(13, 34, 23, .96) !important;
+  border-color: rgba(132, 181, 139, .2) !important;
+}
+
+.app-shell[data-page="ai-diagnosis"] .glass-panel {
+  background: linear-gradient(145deg, rgba(24, 55, 37, .96), rgba(14, 39, 26, .97)) !important;
+  border-color: rgba(132, 181, 139, .22) !important;
+}
+
+.app-shell[data-page="ai-diagnosis"] .dropzone {
+  background: rgba(86, 145, 96, .08) !important;
+  border-color: rgba(132, 190, 143, .5) !important;
+}
+
+.app-shell[data-page="ai-diagnosis"] .primary-button {
+  background: linear-gradient(110deg, #347e4c, #28643c) !important;
+  border-color: #77b989 !important;
+}
+
+@media (max-width: 900px) {
+  .analysis-metrics-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 650px) {
+  .diagnosis-analysis .analysis-section {
+    padding: 17px;
+  }
+
+  .analysis-heading {
+    flex-direction: column;
+  }
+
+  .analysis-charts-grid,
+  .analysis-metrics-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.replace-image-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 12px;
+  width: 100%;
+  cursor: pointer;
+}
+
+
+/* FINAL FIX — AI DIAGNOSIS ORCHARD BACKGROUND */
+.app-shell[data-page="ai-diagnosis"] .main-area {
+  position: relative;
+  isolation: isolate;
+  background:
+    linear-gradient(
+      110deg,
+      rgba(4, 22, 13, 0.30),
+      rgba(5, 27, 16, 0.20) 55%,
+      rgba(4, 22, 13, 0.30)
+    ),
+    url("/apple-orchard-hero.png") center center / cover no-repeat fixed !important;
+}
+
+/* Keep diagnosis panels readable while revealing the scenery */
+.app-shell[data-page="ai-diagnosis"] .upload-panel,
+.app-shell[data-page="ai-diagnosis"] .guidance-panel,
+.app-shell[data-page="ai-diagnosis"] .report-panel {
+  background: linear-gradient(
+    145deg,
+    rgba(13, 43, 27, 0.88),
+    rgba(7, 32, 19, 0.88)
+  ) !important;
+  border: 1px solid rgba(126, 207, 151, 0.30);
+  backdrop-filter: blur(16px);
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.24);
+}
+
+/* Preserve the dark navigation bar */
+.app-shell[data-page="ai-diagnosis"] .topbar {
+  background: rgba(5, 25, 16, 0.94) !important;
+  backdrop-filter: blur(16px);
+}
+
+/* Mobile background behaviour */
+@media (max-width: 760px) {
+  .app-shell[data-page="ai-diagnosis"] .main-area {
+    background-attachment: scroll !important;
+  }
+}
+/* =================================
+   BATCH DIAGNOSIS ORCHARD BACKGROUND
+================================= */
+
+.app-shell[data-page="batch-diagnosis"] {
+  background:
+    linear-gradient(
+      rgba(3, 18, 12, 0.48),
+      rgba(3, 18, 12, 0.62)
+    ),
+    url("/images/batch-orchard-bg.png");
+
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+  background-color: #061b12;
+}
+
+.app-shell[data-page="batch-diagnosis"] .batch-panel,
+.app-shell[data-page="batch-diagnosis"] .recent-panel {
+  background: rgba(5, 29, 19, 0.86);
+  backdrop-filter: blur(12px);
+}
+/* BATCH DIAGNOSIS — ORCHARD BACKGROUND FIX */
+
+.app-shell[data-page="batch-diagnosis"] .main-area {
+  position: relative;
+  isolation: isolate;
+  min-height: 100vh;
+
+  background:
+    linear-gradient(
+      110deg,
+      rgba(3, 20, 12, 0.76),
+      rgba(3, 20, 12, 0.48)
+    ),
+    url("/images/batch-orchard-bg.png") center center / cover fixed,
+    #071b13 !important;
+}
+
+/* Keep navigation readable */
+.app-shell[data-page="batch-diagnosis"] .topbar {
+  background: rgba(5, 25, 16, 0.92) !important;
+  backdrop-filter: blur(16px);
+}
+
+/* Translucent green upload and report panels */
+.app-shell[data-page="batch-diagnosis"] .batch-panel,
+.app-shell[data-page="batch-diagnosis"] .recent-panel,
+.app-shell[data-page="batch-diagnosis"] .glass-panel {
+  background: rgba(5, 29, 19, 0.86) !important;
+  border: 1px solid rgba(105, 205, 151, 0.28);
+  backdrop-filter: blur(14px);
+}
+
+/* Mobile */
+@media (max-width: 760px) {
+  .app-shell[data-page="batch-diagnosis"] .main-area {
+    background-attachment: scroll;
+  }
+}
+/* MODEL ANALYTICS — TRANSPARENCY UPGRADE */
+.evaluation-table-wrap { width:100%; overflow-x:auto; margin-top:20px; }
+.evaluation-table { width:100%; border-collapse:collapse; min-width:420px; }
+.evaluation-table th,.evaluation-table td {
+  padding:14px 12px; text-align:left;
+  border-bottom:1px solid rgba(255,255,255,.09);
+}
+.evaluation-table th { color:#79dbaa; font-size:10px; letter-spacing:.5px; }
+.evaluation-table td { color:#d6e9dc; font-size:12px; font-weight:600; }
+.evaluation-table tbody tr:hover { background:rgba(105,205,151,.06); }
+
+.class-percentage-list {
+  display:grid; gap:10px; margin-top:18px; padding-top:14px;
+  border-top:1px solid rgba(255,255,255,.1);
+}
+.class-percentage-list div {
+  display:flex; justify-content:space-between;
+  font-size:11px; color:#91a99e;
+}
+.class-percentage-list strong { color:#8ce8b5; }
+
+.feature-detail-grid,.model-config-grid {
+  display:grid; grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:12px; margin-top:20px;
+}
+.feature-detail-grid>div,.model-config-grid>div {
+  padding:16px; border:1px solid rgba(119,211,151,.19);
+  border-radius:12px; background:rgba(105,205,151,.045);
+}
+.feature-detail-grid h3 { color:#86e6b1; font-size:12px; margin:0 0 12px; }
+.feature-detail-grid p { color:#b7cfc0; font-size:11px; margin:8px 0; }
+.model-config-grid { grid-template-columns:repeat(4,minmax(0,1fr)); }
+.model-config-grid span,.model-config-grid strong { display:block; }
+.model-config-grid span { color:#829d8e; font-size:10px; margin-bottom:9px; }
+.model-config-grid strong { color:#d9eee0; font-size:12px; overflow-wrap:anywhere; }
+
+@media(max-width:900px) {
+  .feature-detail-grid,.model-config-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@media(max-width:600px) {
+  .feature-detail-grid,.model-config-grid { grid-template-columns:1fr; }
+}
+
+
+/* TREATMENT MONITORING UPGRADE */
+.treatment-page { gap: 22px; }
+.treatment-intro-grid,
+.treatment-management-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+.treatment-intro-card,
+.treatment-management-card {
+  padding: 22px;
+  min-width: 0;
+}
+.treatment-card-icon {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  color: #8de9b5;
+  background: rgba(83, 211, 143, .13);
+  margin: 12px 0;
+}
+.treatment-intro-card h2,
+.treatment-management-card h3 {
+  margin: 8px 0;
+  color: #e2f1e8;
+}
+.treatment-intro-card p,
+.treatment-management-card p,
+.treatment-section-heading p {
+  color: #9db4a7;
+  line-height: 1.7;
+  font-size: 13px;
+}
+.treatment-bullet-list {
+  padding-left: 19px;
+  color: #b5cbbd;
+  font-size: 12px;
+  line-height: 2;
+}
+.treatment-muted { font-size: 11px !important; opacity: .75; }
+.treatment-section { display: grid; gap: 15px; }
+.treatment-section-heading { margin-bottom: 3px; }
+.treatment-section-heading h2 {
+  margin: 8px 0;
+  color: #e2f1e8;
+  font-size: 22px;
+}
+.treatment-step {
+  color: #80dba8;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+.treatment-management-card { min-height: 190px; }
+.treatment-monitor-panel { padding: 24px; }
+.treatment-monitor-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 24px;
+  margin-top: 18px;
+}
+.treatment-monitor-step {
+  display: flex;
+  gap: 14px;
+  padding: 17px 0;
+  border-bottom: 1px solid rgba(150, 190, 165, .13);
+}
+.treatment-monitor-step > span {
+  flex: 0 0 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  background: rgba(83, 211, 143, .12);
+  color: #8de9b5;
+  font-size: 12px;
+  font-weight: 700;
+}
+.treatment-monitor-step h3 {
+  margin: 0 0 5px;
+  color: #dcece2;
+  font-size: 13px;
+}
+.treatment-monitor-step p {
+  margin: 0;
+  color: #9db4a7;
+  font-size: 12px;
+  line-height: 1.6;
+}
+.treatment-checklist-panel { padding: 24px; }
+.treatment-checklist-panel .panel-heading p {
+  color: #9db4a7;
+  font-size: 12px;
+}
+@media (max-width: 760px) {
+  .treatment-intro-grid,
+  .treatment-management-grid,
+  .treatment-monitor-grid { grid-template-columns: 1fr; }
+  .treatment-intro-card,
+  .treatment-management-card,
+  .treatment-monitor-panel,
+  .treatment-checklist-panel { padding: 17px; }
 }
