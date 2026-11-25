@@ -23,7 +23,34 @@ def inspect_image(image):
 
     return notes
 
+def get_image_quality(image):
+    brightness = sum(
+        ImageStat.Stat(image.convert("RGB")).mean
+    ) / 3
 
+    gray = np.asarray(
+        image.convert("L"),
+        dtype=np.float32
+    )
+
+    sharpness = float(
+        np.var(np.diff(gray, axis=0))
+        + np.var(np.diff(gray, axis=1))
+    )
+
+    if brightness < 45:
+        brightness_status = "Too dark"
+    elif brightness > 225:
+        brightness_status = "Overexposed"
+    else:
+        brightness_status = "Acceptable"
+
+    if sharpness < 80:
+        sharpness_status = "Possibly blurry"
+    else:
+        sharpness_status = "Acceptable"
+
+    return brightness, sharpness, brightness_status, sharpness_status
 def run_analysis(image, filename):
     try:
         with st.spinner("AgriScan is analyzing the leaf..."):
@@ -49,6 +76,7 @@ def run_analysis(image, filename):
         st.error(f"Diagnosis failed: {exc}")
 
 
+
 def show_diagnosis(image, filename, result, threshold):
     left, right = st.columns([1.15, 1])
 
@@ -59,35 +87,267 @@ def show_diagnosis(image, filename, result, threshold):
 
     with right:
         st.markdown("### AI DIAGNOSIS")
+
         score = verdict(result, threshold)
 
-        probability("Healthy", result["healthy_probability"])
-        probability("Apple Scab", result["scab_probability"])
-
-        st.caption("SVM probability estimates; not calibrated field probabilities.")
-
         if score < threshold:
-            st.warning("Uncertain result. Retake the photograph and seek verification.")
+            st.warning(
+                "Uncertain result. Retake the photograph "
+                "and seek verification."
+            )
         elif result["prediction"] == "Apple Scab":
-            st.error("Likely Apple Scab. Inspect for olive-brown to dark lesions and check nearby leaves.")
+            st.error("Likely Apple Scab")
+            st.write(
+                "The model classified this image as Apple Scab. "
+                "Inspect the leaf for olive-brown or dark lesions."
+            )
         else:
-            st.success("Likely Healthy. Continue routine monitoring.")
+            st.success("Likely Healthy")
+            st.write(
+                "The model classified this image as Healthy. "
+                "Continue monitoring the plant for changes."
+            )
 
-    with st.expander("Technical analysis — 16 extracted features"):
-        names = [
-            "R_mean", "R_std", "G_mean", "G_std",
-            "B_mean", "B_std", "H_sin", "H_cos",
-            "S_mean", "S_std", "V_mean", "V_std",
-            "contrast", "homogeneity", "energy", "correlation"
-        ]
-        st.dataframe(
-            pd.DataFrame({
-                "Feature": names,
-                "Value": result["features"].ravel()
-            }),
-            use_container_width=True,
-            hide_index=True
+        st.markdown("#### MODEL PROBABILITY ESTIMATES")
+
+        healthy = result["healthy_probability"]
+        scab = result["scab_probability"]
+
+        st.write(f"Healthy: {healthy:.2f}%")
+        st.progress(max(0.0, min(1.0, healthy / 100)))
+
+        st.write(f"Apple Scab: {scab:.2f}%")
+        st.progress(max(0.0, min(1.0, scab / 100)))
+
+        st.caption(
+            "These are SVM probability estimates, "
+            "not calibrated field probabilities."
         )
+
+        st.caption(
+            "A score below 100% does not necessarily indicate "
+            "disease presence. It represents the model's estimated "
+            "score for the alternative class."
+        )
+
+    st.divider()
+
+    st.markdown("## DETAILED IMAGE ANALYSIS")
+
+    # Image quality
+    st.markdown("### 1. Image Quality Assessment")
+
+    brightness, sharpness, brightness_status, sharpness_status = (
+        get_image_quality(image)
+    )
+
+    q1, q2, q3 = st.columns(3)
+
+    q1.metric("Brightness", f"{brightness:.2f}/255")
+    q2.metric("Sharpness", f"{sharpness:.2f}")
+    q3.metric("Image dimensions", f"{image.width} × {image.height}")
+
+    st.write(f"**Brightness assessment:** {brightness_status}")
+    st.write(f"**Sharpness assessment:** {sharpness_status}")
+
+    # Extracted features
+    features = np.asarray(result["features"]).ravel()
+
+    names = [
+        "R_mean", "R_std",
+        "G_mean", "G_std",
+        "B_mean", "B_std",
+        "H_sin", "H_cos",
+        "S_mean", "S_std",
+        "V_mean", "V_std",
+        "contrast", "homogeneity",
+        "energy", "correlation"
+    ]
+
+    explanations = [
+        "Average red-channel intensity.",
+        "Variation in red-channel intensity.",
+        "Average green-channel intensity.",
+        "Variation in green-channel intensity.",
+        "Average blue-channel intensity.",
+        "Variation in blue-channel intensity.",
+        "Circular hue representation using sine.",
+        "Circular hue representation using cosine.",
+        "Average colour saturation.",
+        "Variation in colour saturation.",
+        "Average image brightness in HSV.",
+        "Variation in image brightness.",
+        "Measures local grayscale texture contrast.",
+        "Measures local grayscale texture uniformity.",
+        "Measures texture-pattern uniformity.",
+        "Measures grayscale texture correlation."
+    ]
+
+    groups = (
+        ["RGB Colour"] * 6
+        + ["HSV Colour"] * 6
+        + ["GLCM Texture"] * 4
+    )
+
+    feature_df = pd.DataFrame({
+        "Category": groups,
+        "Feature": names,
+        "Extracted Value": features,
+        "What it measures": explanations
+    })
+
+    # Colour analysis
+    
+    st.markdown("### 2. Colour Analysis")
+
+    st.write(
+        "AgriScan examines the distribution of red, green and blue "
+        "intensities, along with hue, saturation and brightness. "
+        "These measurements describe the overall colour characteristics "
+        "of the uploaded image."
+    )
+
+    rgb = features[:6]
+    hsv = features[6:12]
+
+    # RGB Colour Distribution Chart
+    st.markdown("#### RGB Colour Distribution")
+
+    rgb_chart = pd.DataFrame({
+        "Channel": ["Red", "Green", "Blue"],
+        "Mean Intensity": [
+            features[0],
+            features[2],
+            features[4]
+        ]
+    }).set_index("Channel")
+
+    st.bar_chart(rgb_chart)
+
+    st.caption(
+        "Shows the average intensity of each RGB colour channel "
+        "in the uploaded leaf image."
+    )
+
+    # RGB Variation Chart
+    st.markdown("#### RGB Colour Variation")
+
+    rgb_variation = pd.DataFrame({
+        "Channel": ["Red", "Green", "Blue"],
+        "Standard Deviation": [
+            features[1],
+            features[3],
+            features[5]
+        ]
+    }).set_index("Channel")
+
+    st.bar_chart(rgb_variation)
+
+    st.caption(
+        "Higher standard deviation indicates greater variation "
+        "in pixel intensity within that colour channel."
+    )
+
+    # HSV Colour Characteristics
+    st.markdown("#### HSV Colour Characteristics")
+
+    hsv_chart = pd.DataFrame({
+        "Channel": ["Saturation", "Brightness"],
+        "Mean Value": [
+            features[8],
+            features[10]
+        ]
+    }).set_index("Channel")
+
+    st.bar_chart(hsv_chart)
+
+    st.caption(
+        "Saturation describes colour intensity, while brightness "
+        "describes the value component of the HSV representation."
+    )
+
+    # RGB Metrics
+    c1, c2, c3 = st.columns(3)
+
+    c1.metric("Mean Red", f"{rgb[0]:.2f}")
+    c2.metric("Mean Green", f"{rgb[2]:.2f}")
+    c3.metric("Mean Blue", f"{rgb[4]:.2f}")
+
+    # HSV Metrics
+    c1, c2, c3 = st.columns(3)
+
+    c1.metric("Hue sine", f"{hsv[0]:.4f}")
+    c2.metric("Hue cosine", f"{hsv[1]:.4f}")
+    c3.metric("Mean Saturation", f"{hsv[2]:.2f}")
+
+    st.caption(
+        "RGB and HSV values are image-level measurements. "
+        "They do not independently identify a disease."
+    )
+
+    # Texture analysis
+    
+    # GLCM Texture Analysis Chart
+    st.markdown("#### Texture Feature Distribution")
+
+    texture_chart = pd.DataFrame({
+        "Feature": [
+            "Contrast",
+            "Homogeneity",
+            "Energy",
+            "Correlation"
+        ],
+        "Value": [
+            features[12],
+            features[13],
+            features[14],
+            features[15]
+        ]
+    }).set_index("Feature")
+
+    st.bar_chart(texture_chart)
+
+    st.caption(
+        "GLCM features describe image texture, including "
+        "pixel variation, similarity and spatial relationships."
+    )
+
+    # Full feature table
+    st.markdown("### 4. Complete Feature Extraction Report")
+
+    st.write(
+        "The following table contains all 16 numerical features "
+        "passed to the trained SVM classifier."
+    )
+
+    st.dataframe(
+        feature_df,
+        use_container_width=True,
+        hide_index=True
+    )
+
+    # Final explanation
+    st.markdown("### 5. How AgriScan Reached Its Prediction")
+
+    st.write(
+        f"AgriScan extracted 16 numerical features from "
+        f"'{filename}'. These features represent the image's "
+        "colour distribution and grayscale texture patterns."
+    )
+
+    st.write(
+        "The extracted feature vector was passed to the trained "
+        "Support Vector Machine (SVM) classifier using an RBF kernel. "
+        "The classifier produced the final class prediction and "
+        "probability estimates."
+    )
+
+    st.info(
+        f"Final model prediction: {result['prediction']}. "
+        "This is an automated screening result, not a "
+        "confirmed plant disease diagnosis."
+    )
+
 
 
 def show():
