@@ -277,7 +277,7 @@ function App() {
         {page === "Dashboard" && <div className="content">
           <section className="welcome-row">
             <div><div className="eyebrow"><span className="eyebrow-line"/> APPLE LEAF INTELLIGENCE</div>
-              <h1>Your orchard at a glance <span className="wave">âœ¦</span></h1>
+              <h1>Your orchard at a glance </h1>
               <p>Live insights from your AgriScan diagnosis records.</p>
             </div>
             <button className="primary-button" onClick={() => setPage("AI Diagnosis")}><ScanSearch size={17}/> New diagnosis <ArrowUpRight size={16}/></button>
